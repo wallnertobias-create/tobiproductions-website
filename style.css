@@ -1109,3 +1109,29 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
   .projekte-raster > * { min-width: 0; }
   .projekte-raster video, .projekte-raster img { max-width: 100%; }
 }
+
+/* Handy kompakter (2026-12-07): Referenzen am Handy kleiner, Desktop und Tablet unverändert */
+@media (max-width: 560px) {
+  .kunden-raster { gap: 12px; }
+  .kunden-raster .kunde-bild, .animiert .kunden-raster .karte.kunde-bild.a-hoch { min-height: 280px; }
+  .kunden-raster .kunde-stadion, .animiert .kunden-raster .karte.kunde-stadion.a-hoch { min-height: 180px; }
+  .kunden-raster .kunde-bild strong { font-size: 2.1rem; margin-top: 10px; }
+  .kunden-raster .kunde-bild .einheit { margin-bottom: 4px; }
+  .kunden-raster .kunde-bild h3 { font-size: 1.15rem; }
+  .kunde-hinten h3 { font-size: 1.25rem; }
+  .kunde-hinten p { font-size: 0.9rem; line-height: 1.5; }
+}
+@media (max-width: 700px) {
+  .projekte-raster { gap: 14px; }
+  .projekte-raster .pr-quer .pr-text h3 { font-size: 1.1rem; }
+  .projekte-raster .pr-quer .pr-text p { font-size: 0.86rem; line-height: 1.5; }
+  .projekte-raster .pr-crunch .hoch-video { aspect-ratio: 16 / 10; }
+  .projekte-raster .pr-tiktok .tt-kachel img { aspect-ratio: 16 / 10; object-position: center 40%; }
+  .projekte-raster .pr-kurz .hoch-video { max-width: 165px; }
+  .projekte-raster .pr-foto .foto-raster { grid-template-columns: repeat(4, 1fr); }
+  .projekte-raster .pr-foto .foto-raster img { aspect-ratio: 1 / 1; }
+  .projekte-raster .pr-foto .foto-raster img:nth-child(n+9) { display: none; }
+  .ourtopia-bilder img { aspect-ratio: 4 / 3; }
+  .projekte-raster .pr-zahl strong { font-size: 2.1rem; }
+  .projekte-raster .pr-community h3 { font-size: 1.1rem; }
+}
