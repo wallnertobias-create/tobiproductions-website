@@ -1,0 +1,244 @@
+/* =========================================================
+   Projekt-Grid – Hintergrund des Startseiten-Heros
+   Schräge 3D-Streifen mit Fotos, Videos und Grafik-Kacheln.
+   Alle Klassen beginnen mit "pg-", damit nichts mit style.css kollidiert.
+   ========================================================= */
+
+.hero.pg-hero {
+  --hg: var(--bg);
+  --pg-linie: rgba(10,10,10,.07);
+  --pg-linie-stark: rgba(10,10,10,.16);
+  --pg-ecke: #6f6f6c;
+  --pg-gap: clamp(14px, 1.5vw, 22px);
+  padding: 0; isolation: isolate; overflow: hidden;
+  min-height: calc(100svh - 72px);
+  display: grid; place-items: center;
+  background: var(--hg);
+}
+
+/* ---------- 3D-Bühne ---------- */
+.pg-buehne {
+  position: absolute; inset: 0; z-index: -6;
+  perspective: 2000px; perspective-origin: 50% 40%;
+  pointer-events: none;
+}
+.pg-ebene {
+  position: absolute; left: -20%; top: -50%; width: 140%; height: 200%;
+  display: flex; gap: var(--pg-gap);
+  transform-style: preserve-3d;
+  transform: rotateX(26deg) rotateZ(-16deg);   /* feste Neigung, keine Maus-/Scroll-Bewegung */
+}
+/* Spalte mit Filmstreifen-Schiene links */
+.pg-streifen { flex: 1 1 0; min-width: 0; position: relative; padding-left: 18px; }
+.pg-streifen::before {          /* Lochung */
+  content: ""; position: absolute; left: 3px; top: 0; bottom: 0; width: 7px;
+  background: repeating-linear-gradient(180deg, var(--pg-linie-stark) 0 9px, transparent 9px 22px);
+  border-radius: 2px;
+}
+.pg-streifen::after {           /* Schienenlinien */
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 13px;
+  border-left: 1px solid var(--pg-linie); border-right: 1px solid var(--pg-linie);
+}
+.pg-band {
+  display: flex; flex-direction: column; gap: var(--pg-gap);
+  animation: pg-laufen var(--dauer, 80s) linear infinite;
+  animation-direction: var(--richtung, normal);
+  will-change: transform;
+}
+@keyframes pg-laufen {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, calc(-1px * var(--weg, 1000)), 0); }
+}
+
+/* ---------- Kacheln ---------- */
+.pg-kachel {
+  position: relative; overflow: hidden; border-radius: 12px; margin: 0;
+  background: #161616; aspect-ratio: 16 / 10;
+  box-shadow:
+    0 0 0 1px rgba(10,10,10,.08),
+    0 40px 60px -40px rgba(0,0,0,.45),
+    0 12px 24px -16px rgba(0,0,0,.25);
+}
+.pg-kachel.hoch    { aspect-ratio: 2 / 3; }
+.pg-kachel.quadrat { aspect-ratio: 1 / 1; }
+.pg-kachel img, .pg-kachel video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(.9) contrast(1.05);
+}
+/* Glanz oben, Abdunklung unten */
+.pg-kachel::before {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(160deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 30%),
+    linear-gradient(0deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 34%);
+}
+/* Schnittmarken in den Ecken + feine Innenkante */
+.pg-kachel::after {
+  content: ""; position: absolute; inset: 9px; z-index: 3; pointer-events: none;
+  --m: rgba(255,255,255,.75);
+  background:
+    linear-gradient(var(--m), var(--m)) left top / 10px 1px,
+    linear-gradient(var(--m), var(--m)) left top / 1px 10px,
+    linear-gradient(var(--m), var(--m)) right top / 10px 1px,
+    linear-gradient(var(--m), var(--m)) right top / 1px 10px,
+    linear-gradient(var(--m), var(--m)) left bottom / 10px 1px,
+    linear-gradient(var(--m), var(--m)) left bottom / 1px 10px,
+    linear-gradient(var(--m), var(--m)) right bottom / 10px 1px,
+    linear-gradient(var(--m), var(--m)) right bottom / 1px 10px;
+  background-repeat: no-repeat;
+  opacity: .8;
+}
+.pg-beschriftung {
+  position: absolute; left: 16px; right: 16px; bottom: 15px; z-index: 4;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font-size: 10px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
+  color: rgba(255,255,255,.92); white-space: nowrap;
+}
+.pg-beschriftung b { font-weight: 600; opacity: .55; }
+.pg-oben {
+  position: absolute; left: 16px; right: 16px; top: 14px; z-index: 4;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 9px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(255,255,255,.7);
+}
+.pg-rec { display: inline-flex; align-items: center; gap: 6px; color: #fff; }
+.pg-rec::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: #ff3b2f;
+  box-shadow: 0 0 0 3px rgba(255,59,47,.25);
+  animation: pg-blinken 2.4s ease-in-out infinite;
+}
+@keyframes pg-blinken { 50% { opacity: .3; } }
+
+/* Grafik-Kacheln (ohne Foto): bringen Rhythmus und Struktur */
+.pg-kachel.grafik { background: #0d0d0d; color: #f2f2f0; }
+.pg-kachel.grafik.hell { background: #ecebe8; color: #0a0a0a; box-shadow: 0 0 0 1px rgba(10,10,10,.1); }
+.pg-kachel.grafik::before {
+  background:
+    repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 9px);
+  opacity: .1;
+}
+.pg-kachel.grafik.hell::after { --m: rgba(10,10,10,.6); }
+.pg-grafik-inhalt {
+  position: absolute; inset: 0; z-index: 4; padding: 18px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.pg-grafik-inhalt small { font-size: 9px; letter-spacing: .22em; text-transform: uppercase; opacity: .6; }
+.pg-grafik-inhalt strong {
+  font-size: clamp(2.4rem, 4.4vw, 4.6rem); font-weight: 700; line-height: .9; letter-spacing: -.04em;
+  color: transparent; -webkit-text-stroke: 1.2px currentColor;
+}
+.pg-grafik-inhalt span { font-size: 13px; font-weight: 500; letter-spacing: .04em; }
+
+/* ---------- Ebenen darüber ---------- */
+/* Raster mit Fadenkreuzen an den Schnittpunkten */
+.pg-raster {
+  position: absolute; inset: 0; z-index: -5; pointer-events: none;
+  background-image:
+    linear-gradient(var(--pg-linie) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pg-linie) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px;
+  background-position: center, center;
+}
+/* Ausblendung: Mitte ruhig für den Text, Ränder weich */
+.pg-schleier {
+  position: absolute; inset: 0; z-index: -4; pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 34% at 50% 52%, color-mix(in srgb, var(--hg) 88%, transparent) 0%, color-mix(in srgb, var(--hg) 72%, transparent) 45%, color-mix(in srgb, var(--hg) 22%, transparent) 80%, transparent 100%),
+    linear-gradient(180deg, var(--hg) 0%, transparent 16%, transparent 80%, var(--hg) 100%);
+}
+/* Filmkorn */
+.pg-koernung {
+  position: absolute; inset: -50%; z-index: -2; pointer-events: none; opacity: .09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: pg-korn 1s steps(6) infinite;
+}
+@keyframes pg-korn {
+  0% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); }
+  40% { transform: translate(2%,-4%); } 60% { transform: translate(-4%,-1%); }
+  80% { transform: translate(3%,3%); } 100% { transform: translate(0,0); }
+}
+/* Maßband oben und unten */
+.pg-mass {
+  position: absolute; left: 28px; right: 28px; height: 10px; z-index: 1; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, var(--pg-linie-stark) 0 1px, transparent 1px 12px) bottom / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--pg-linie-stark) 0 1px, transparent 1px 120px) bottom / 100% 10px no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+.pg-mass.oben { top: 56px; }
+.pg-mass.unten { bottom: 56px; transform: scaleY(-1); }
+
+/* Unterschrift bleibt sichtbar, liegt über dem Schleier */
+.pg-hero .hero-unterschrift { z-index: 0; opacity: .1; }
+/* Unterschrift „schreibt“ sich beim Laden von links nach rechts (Maske wandert) */
+.pg-hero .hero-unterschrift {
+  -webkit-mask-image: linear-gradient(100deg, #000 44%, transparent 50%);
+          mask-image: linear-gradient(100deg, #000 44%, transparent 50%);
+  -webkit-mask-size: 260% 100%; mask-size: 260% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  animation: pg-schreiben 2.4s cubic-bezier(.45, .05, .35, 1) .5s both;
+}
+@keyframes pg-schreiben {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to   { -webkit-mask-position: 0 0;    mask-position: 0 0; }
+}
+
+/* ---------- Text ---------- */
+.pg-text { position: relative; z-index: 2; padding: 40px 0; text-align: center; }
+/* hell: weicher Lichthof hinter dem Text statt viel Weiß über dem Grid */
+.pg-hero h1, .pg-hero .hero-vor, .pg-hero .hero-unter { text-shadow: 0 0 28px var(--hg), 0 0 60px var(--hg); }
+.pg-hero .hero-unter { margin: 26px auto 34px; }
+.pg-knopf {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  background: var(--schwarz); color: #fff; border-radius: 999px; padding: 14px 26px;
+  font-size: .76rem; letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: 0 18px 40px -18px rgba(0,0,0,.6);
+  transition: transform .3s ease;
+}
+.pg-knopf::after { content: "→"; }
+.pg-knopf:hover { transform: translateY(-2px); }
+
+/* Eckbeschriftungen wie auf einem Kamera-Monitor */
+.pg-ecke {
+  position: absolute; z-index: 2; font-size: 10px; font-weight: 500;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--pg-ecke);
+  display: flex; align-items: center; gap: 10px;
+}
+.pg-ecke::before { content: ""; width: 14px; height: 14px; border: 1px solid currentColor; opacity: .5; }
+.pg-ecke.lo { left: 28px; top: 24px; }  .pg-ecke.lo::before { border-right: 0; border-bottom: 0; }
+.pg-ecke.ro { right: 28px; top: 24px; flex-direction: row-reverse; } .pg-ecke.ro::before { border-left: 0; border-bottom: 0; }
+.pg-ecke.lu { left: 28px; bottom: 24px; } .pg-ecke.lu::before { border-right: 0; border-top: 0; }
+.pg-ecke.ru { right: 28px; bottom: 24px; flex-direction: row-reverse; } .pg-ecke.ru::before { border-left: 0; border-top: 0; }
+
+/* ---------- Dunkle Variante (html class="pg-dunkel", fest eingestellt) ---------- */
+/* Menüleiste dunkel: steht in style.css (gilt auf allen Seiten) */
+.pg-dunkel .hero.pg-hero {
+  --hg: #0b0b0b;
+  --pg-linie: rgba(255,255,255,.05);
+  --pg-linie-stark: rgba(255,255,255,.14);
+  --pg-ecke: #8a8a86;
+  color: #f2f2f0;
+}
+.pg-dunkel .pg-hero .hero-unter, .pg-dunkel .pg-hero .hero-vor { color: #9a9a96; }
+.pg-dunkel .pg-knopf { background: #fff; color: #0a0a0a; }
+.pg-dunkel .pg-hero .hero-unterschrift { opacity: .55; filter: saturate(1.2) brightness(1.25); }
+.pg-dunkel .pg-koernung { opacity: .06; filter: invert(1); }
+/* dunkel: Mitte etwas kräftiger abdunkeln, damit der weiße Text gut steht */
+.pg-dunkel .pg-schleier {
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 52%, var(--hg) 0%, color-mix(in srgb, var(--hg) 88%, transparent) 45%, color-mix(in srgb, var(--hg) 35%, transparent) 80%, transparent 100%),
+    linear-gradient(180deg, var(--hg) 0%, transparent 16%, transparent 80%, var(--hg) 100%);
+}
+.pg-dunkel .pg-kachel { box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 40px 60px -40px rgba(0,0,0,.8); }
+
+/* ---------- Mobil ---------- */
+@media (max-width: 760px) {
+  /* Breite der Ebene setzt grid.js (keine doppelten Bilder) */
+  .pg-ecke.lu, .pg-ecke.ru, .pg-mass { display: none; }
+  .pg-beschriftung, .pg-oben { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-band, .pg-koernung, .pg-rec::before, .pg-hero .hero-unterschrift { animation: none; }
+  .pg-hero .hero-unterschrift { -webkit-mask-image: none; mask-image: none; }
+}

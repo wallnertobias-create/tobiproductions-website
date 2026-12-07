@@ -1,0 +1,1103 @@
+/* Schrift Poppins lokal (keine Verbindung zu Google), Lizenz: SIL Open Font License */
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 300; font-display: swap; src: url("schrift/poppins-300.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url("schrift/poppins-400.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url("schrift/poppins-500.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("schrift/poppins-600.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap; src: url("schrift/poppins-700.woff2") format("woff2"); }
+
+/* =========================================================
+   Niedi Motion – Version 8 (Basis: Version 3)
+   Hell, schwarz-weiß, große ruhige Typografie
+   ========================================================= */
+:root {
+  --bg: #f9f9f9;
+  --bg-2: #f1f1f0;
+  --flaeche: #f3f3f2;
+  --linie: #d9d9d6;
+  --text: #0a0a0a;
+  --text-2: #3a3a3a;
+  --grau: #6f6f6c;
+  --schwarz: #0a0a0a;
+  --radius: 22px;
+  --schrift: "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --schrift-klein: "Poppins", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--schrift); font-weight: 400;
+  background: var(--bg); color: var(--text);
+  line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+::selection { background: var(--schwarz); color: #fff; }
+.wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+h1, h2, h3, h4 { font-weight: 400; letter-spacing: -0.02em; }
+
+/* ---------- Kopfzeile ---------- */
+.kopf { position: sticky; top: 0; z-index: 50; background: rgba(249, 249, 249, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.kopf .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+.logo { text-decoration: none; display: flex; align-items: center; line-height: 1; }
+.logo img { height: 58px; width: auto; margin: -12px 0; }
+.menue { display: flex; gap: 2px; align-items: center; list-style: none; }
+.menue a {
+  font-family: var(--schrift-klein); text-decoration: none; padding: 8px 14px;
+  font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: #404040;
+}
+.menue a:hover, .menue a.aktiv { color: var(--text); }
+.menue a.aktiv { text-decoration: underline; text-underline-offset: 6px; }
+.menue a.knopf-menue { background: var(--schwarz); color: #fff; border-radius: 999px; padding: 10px 20px; margin-left: 10px; }
+.menue-knopf {
+  display: none; background: var(--schwarz); color: #fff; border: 0; border-radius: 999px;
+  padding: 9px 18px; font-family: var(--schrift-klein); font-size: 0.75rem;
+  letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+}
+
+/* ---------- Knöpfe ---------- */
+.knopf {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 6px 22px 6px 6px; border-radius: 999px;
+  background: var(--schwarz); color: #fff; text-decoration: none; border: 0; cursor: pointer;
+  font-family: var(--schrift-klein); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+  transition: background 0.2s;
+}
+.knopf::before {
+  content: "↗"; width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; background: #fff; color: var(--schwarz); font-size: 0.95rem;
+}
+.knopf:hover { background: #2a2a2a; }
+.knopf.zweit { background: transparent; color: var(--text); border: 1px solid var(--text); padding: 12px 24px; }
+.knopf.zweit::before { display: none; }
+.knopf.zweit:hover { background: var(--schwarz); color: #fff; }
+
+/* ---------- Hero Startseite ---------- */
+.hero { padding: 70px 0 0; text-align: center; }
+.hero-vor, .hero-unter {
+  font-family: var(--schrift-klein); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase;
+}
+.hero-vor { margin-bottom: 18px; }
+.hero h1 { font-size: clamp(2.6rem, 7.6vw, 6.8rem); line-height: 1; letter-spacing: -0.035em; font-weight: 400; }
+.hero h1 strong { font-weight: 700; }
+.hero-unter { margin: 26px auto 56px; color: var(--grau); font-weight: 500; }
+.hero { position: relative; z-index: 0; overflow-x: clip; }
+.hero-unterschrift { position: absolute; left: 50%; top: 52%; width: min(1150px, 118vw); height: auto; transform: translate(-50%, -50%) rotate(-4deg); opacity: .13; z-index: -1; pointer-events: none; user-select: none; }
+.hero-bild { border-radius: 36px; min-height: clamp(260px, 48vw, 560px); }
+
+/* Einleitung unter dem Hero */
+.intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.intro p { color: var(--text-2); font-weight: 300; margin-bottom: 28px; max-width: 46ch; }
+
+/* ---------- Kleiner Hero (Unterseiten) ---------- */
+.hero.klein { padding: 90px 0 40px; }
+.hero.klein .wrap { display: flex; flex-direction: column; align-items: center; }
+.hero.klein h1 { font-size: clamp(2.4rem, 6.4vw, 5.4rem); max-width: 16ch; }
+.hero.klein p { color: var(--grau); font-weight: 300; font-size: 1.05rem; margin-top: 22px; max-width: 52ch; }
+
+/* Beschriftung im Rahmen */
+.etikett {
+  display: inline-block; font-family: var(--schrift-klein); font-size: 0.68rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--text);
+  border: 1px solid var(--text); padding: 6px 12px; margin-bottom: 22px; border-radius: 3px;
+  box-shadow: 0 3px 0 -1px var(--bg), 0 4px 0 -1px var(--text);
+}
+
+/* ---------- Abschnitte ---------- */
+section { padding: 120px 0; position: relative; }
+section.weiss { background: var(--bg-2); }
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.08; margin-bottom: 18px; max-width: 20ch; }
+h2 + .raster, h2 + .schritte, h2 + .zwei, h2 + .liste { margin-top: 48px; }
+@media (max-width: 700px) { h2 + .raster, h2 + .schritte, h2 + .zwei, h2 + .liste { margin-top: 32px; } }
+h3 { font-weight: 500; }
+.unterzeile { color: var(--grau); font-weight: 300; max-width: 56ch; margin-bottom: 56px; font-size: 1.02rem; }
+
+/* ---------- Raster & Karten ---------- */
+.raster { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); counter-reset: karte; }
+.karte {
+  counter-increment: karte;
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius);
+  padding: 28px 28px 30px; text-decoration: none; display: flex; flex-direction: column; gap: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.04); transition: transform 0.25s, box-shadow 0.25s;
+}
+a.karte:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(0,0,0,0.08); }
+section.weiss .karte { background: #fafafa; }
+.karte h3 { font-size: 1.55rem; line-height: 1.2; letter-spacing: -0.02em; }
+.karte p { color: var(--text-2); font-weight: 300; font-size: 0.93rem; }
+.karte .mehr {
+  margin-top: auto; align-self: flex-start; margin-top: 18px;
+  font-family: var(--schrift-klein); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+  border: 1px solid var(--text); border-radius: 999px; padding: 9px 18px; transition: background 0.2s, color 0.2s;
+}
+a.karte:hover .mehr { background: var(--schwarz); color: #fff; }
+
+/* Nummer im schwarzen Kreis */
+.symbol { font-size: 0; margin-bottom: 14px; }
+.symbol::before {
+  content: counter(karte); width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--schwarz); color: #fff;
+  font-size: 0.8rem; font-weight: 500;
+}
+
+/* ---------- Zweispaltig / Boxen ---------- */
+.zwei { display: grid; gap: 48px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.box { border-radius: var(--radius); padding: clamp(28px, 4vw, 52px); background: var(--flaeche); border: 1px solid var(--linie); }
+.box.loesung { background: var(--schwarz); color: #fff; border-color: var(--schwarz); }
+.box.loesung p { color: rgba(255,255,255,0.75); }
+.box h3 { margin-bottom: 12px; font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.15; max-width: 26ch; font-weight: 400; }
+.box p { font-weight: 300; max-width: 64ch; }
+.liste { list-style: none; }
+.liste li { padding: 14px 0; border-bottom: 1px solid var(--linie); color: var(--text-2); font-weight: 300; }
+.liste li:first-child { border-top: 1px solid var(--linie); }
+
+/* ---------- Schritte ---------- */
+.schritte { counter-reset: s; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.schritt { counter-increment: s; padding: 30px 28px 32px; border-radius: var(--radius); background: var(--flaeche); border: 1px solid var(--linie); }
+.schritt::before {
+  content: counter(s); width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--schwarz); color: #fff;
+  font-size: 0.8rem; font-weight: 500; margin-bottom: 26px;
+}
+.schritt h3 { font-size: 1.45rem; margin-bottom: 8px; }
+.schritt p { color: var(--text-2); font-weight: 300; font-size: 0.95rem; }
+
+/* ---------- Zahlen ---------- */
+.zahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 32px; }
+.zahl strong {
+  display: block; font-weight: 400; font-size: clamp(2.8rem, 5.4vw, 4.4rem);
+  letter-spacing: -0.03em; line-height: 1; margin-bottom: 10px; white-space: nowrap;
+}
+.zahl span {
+  display: block; max-width: 30ch; color: var(--text);
+  font-family: var(--schrift-klein); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.5;
+}
+
+/* ---------- Bild-Platzhalter ---------- */
+.platzhalter {
+  border-radius: var(--radius); min-height: 280px;
+  display: grid; place-items: center; text-align: center; padding: 16px;
+  color: #8c8c88; font-family: var(--schrift-klein); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  background: linear-gradient(180deg, #ececea 0%, #dededb 100%);
+}
+.platzhalter.hoch { min-height: 460px; }
+.platzhalter.foto { position: relative; overflow: hidden; padding: 0; min-height: 0; aspect-ratio: 4 / 5; width: 100%; max-width: 400px; justify-self: center; }
+.platzhalter.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+/* ---------- Banner ---------- */
+.banner {
+  border-radius: 36px; padding: clamp(56px, 8vw, 104px) clamp(24px, 6vw, 72px);
+  background: var(--schwarz); color: #fff; text-align: center;
+}
+.banner h2 { font-size: clamp(2.3rem, 5.6vw, 4.4rem); margin: 0 auto 18px; max-width: 16ch; }
+.banner p { color: rgba(255,255,255,0.7); font-weight: 300; margin: 0 auto 32px; max-width: 46ch; }
+.banner .knopf { background: #fff; color: var(--schwarz); }
+.banner .knopf::before { background: var(--schwarz); color: #fff; }
+
+/* ---------- Schlagworte ---------- */
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.tags li {
+  padding: 10px 18px; border-radius: 999px; border: 1px solid var(--text);
+  font-family: var(--schrift-klein); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+/* ---------- Formular ---------- */
+form { display: grid; gap: 20px; }
+.feld { display: grid; gap: 8px; }
+.feld label, .feld legend {
+  font-family: var(--schrift-klein); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text);
+}
+input, textarea, select {
+  font: inherit; font-weight: 400; color: var(--text); padding: 14px 16px; border-radius: 12px;
+  border: 1px solid var(--linie); background: #fff; width: 100%; transition: border-color 0.2s;
+}
+input::placeholder, textarea::placeholder { color: #a5a5a1; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--text); }
+textarea { min-height: 150px; resize: vertical; }
+fieldset { border: 0; display: grid; gap: 10px; }
+.auswahl { display: flex; flex-wrap: wrap; gap: 8px; }
+.auswahl label {
+  display: flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--linie);
+  border-radius: 999px; background: #fff; cursor: pointer; font-weight: 400; text-transform: none; letter-spacing: 0; font-family: var(--schrift); font-size: 0.92rem;
+}
+.auswahl label:has(input:checked) { border-color: var(--text); }
+.auswahl input { width: auto; accent-color: var(--schwarz); }
+.hinweis { font-size: 0.82rem; color: var(--grau); font-weight: 300; }
+
+/* ---------- Textseiten ---------- */
+.text { max-width: 760px; }
+.text h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); margin: 44px 0 14px; }
+.text h2:first-child { margin-top: 0; }
+.text p { margin-bottom: 16px; color: var(--text-2); font-weight: 300; font-size: 1.05rem; }
+.luecke { background: #e8e8e5; padding: 0 6px; border-radius: 4px; }
+
+/* ---------- Fußzeile ---------- */
+.fuss { background: var(--schwarz); color: #9a9a96; padding: 90px 0 30px; overflow: hidden; }
+.fuss .raster { margin-bottom: 60px; }
+.fuss h4 {
+  color: #fff; margin-bottom: 16px; font-family: var(--schrift-klein);
+  font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500;
+}
+.fuss-logo { width: 170px; height: auto; margin: -6px 0 18px -10px; }
+.fuss ul { list-style: none; display: grid; gap: 8px; font-weight: 300; font-size: 0.93rem; }
+.fuss a { text-decoration: none; }
+.fuss a:hover { color: #fff; }
+.fuss .unten {
+  border-top: 1px solid #262626; padding-top: 22px;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.82rem;
+}
+.fuss-wort {
+  font-weight: 700; letter-spacing: -0.04em; line-height: 0.9; text-transform: uppercase;
+  font-size: min(7.6vw, 6.9rem); white-space: nowrap; color: #fff; margin: 0 0 60px -0.04em;
+}
+
+/* ---------- Einblenden beim Scrollen ---------- */
+.einblenden { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.einblenden.sichtbar { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .einblenden { opacity: 1; transform: none; }
+}
+
+/* ---------- Tablet & Handy ---------- */
+@media (max-width: 900px) {
+  .menue-knopf { display: inline-block; }
+  .kopf nav {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--bg); border-bottom: 1px solid var(--linie); display: none; padding: 8px 16px 20px;
+  }
+  .kopf.offen nav { display: block; }
+  .menue { flex-direction: column; align-items: stretch; gap: 0; }
+  .menue a { display: block; padding: 16px 4px; font-size: 0.85rem; border-bottom: 1px solid var(--linie); }
+  .menue a.knopf-menue { margin: 16px 0 0; text-align: center; border: 0; }
+  .intro { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  section { padding: 80px 0; }
+  .hero { padding-top: 48px; }
+  .unterzeile { margin-bottom: 36px; }
+}
+
+/* =========================================================
+   Version 8 – Layout von Version 3, Akzent Weinrot
+   mit dunkelroten Flächen
+   ========================================================= */
+:root {
+  --akzent: #a3121c;          /* Rot für Schrift & Knöpfe */
+  --akzent-dunkel: #7d0d15;
+  --akzent-hell: #f6eded;     /* ganz helles Rot */
+  --akzent-karte: #fbf7f7;
+  --akzent-linie: #ead6d7;
+  --wein: #6b0c13;
+  --wein-tief: #2a070a;
+  --rot-flaeche:
+    radial-gradient(120% 90% at 30% 0%, rgba(176, 22, 32, .5) 0%, transparent 60%),
+    linear-gradient(180deg, #8f111a 0%, var(--wein) 45%, #3b070b 100%);
+}
+::selection { background: var(--akzent); }
+
+.hero h1 strong { color: var(--akzent); }
+
+/* Bildflächen: dunkelrot statt grau */
+.hero-bild, .platzhalter {
+  color: rgba(255,255,255,.55);
+  background:
+    radial-gradient(80% 70% at 40% 30%, rgba(214, 40, 52, .5), transparent 70%),
+    linear-gradient(160deg, #5a0a10 0%, #22060a 100%);
+}
+
+.etikett { color: var(--akzent); border-color: var(--akzent); box-shadow: 0 3px 0 -1px var(--bg), 0 4px 0 -1px var(--akzent); }
+
+.knopf { background: var(--akzent); }
+.knopf::before { color: var(--akzent); }
+.knopf:hover { background: var(--akzent-dunkel); }
+.menue a.knopf-menue { background: var(--akzent); }
+.menue a.knopf-menue:hover { background: var(--akzent-dunkel); }
+.knopf.zweit { color: var(--akzent); border-color: var(--akzent); }
+.knopf.zweit:hover { background: var(--akzent); color: #fff; }
+
+.symbol::before, .schritt::before { background: var(--akzent); }
+a.karte:hover .mehr { background: var(--akzent); border-color: var(--akzent); color: #fff; }
+
+section.weiss { background: var(--akzent-hell); }
+section.weiss .karte { background: var(--akzent-karte); border-color: var(--akzent-linie); }
+
+/* Dunkelrote Flächen */
+.box.loesung { background: var(--rot-flaeche); border: 0; }
+.banner { background: var(--rot-flaeche); }
+.banner .knopf { background: #fff; color: var(--akzent); }
+.banner .knopf::before { background: var(--akzent); color: #fff; }
+.banner .knopf:hover { background: #f6dedf; }
+
+section.dunkel { background: var(--rot-flaeche); color: #fff; }
+section.dunkel .unterzeile { color: rgba(255,255,255,.72); }
+section.dunkel .schritt { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); }
+section.dunkel .schritt p { color: rgba(255,255,255,.75); }
+section.dunkel .schritt::before { background: #fff; color: var(--akzent); }
+
+.fuss { background: var(--wein-tief); color: rgba(255,255,255,.55); }
+.fuss .unten { border-top-color: #4a1419; }
+.fuss-wort { color: #8f111a; }
+
+.zahl strong { color: var(--akzent); }
+.tags li { border-color: var(--akzent); color: var(--akzent); }
+input:focus, textarea:focus, select:focus { border-color: var(--akzent); }
+.auswahl label:has(input:checked) { border-color: var(--akzent); color: var(--akzent); }
+.auswahl input { accent-color: var(--akzent); }
+
+/* =========================================================
+   Aufbau-Animationen beim Scrollen (ruhig und minimalistisch)
+   Greifen nur, wenn JavaScript läuft und keine reduzierte
+   Bewegung eingestellt ist.
+   ========================================================= */
+:root { --ease: cubic-bezier(.22, .61, .36, 1); }
+
+/* Startseite: Kopfbereich baut sich beim Laden nacheinander auf */
+.animiert .hero:not(.klein) .hero-vor,
+.animiert .hero:not(.klein) h1,
+.animiert .hero:not(.klein) .hero-unter,
+.animiert .hero.klein .etikett,
+.animiert .hero.klein h1,
+.animiert .hero.klein p {
+  animation: a-rein 1s var(--ease) both;
+}
+.animiert .hero:not(.klein) h1, .animiert .hero.klein h1 { animation-delay: .12s; }
+.animiert .hero:not(.klein) .hero-unter, .animiert .hero.klein p { animation-delay: .28s; }
+@keyframes a-rein { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* Grundzustand vor dem Erscheinen */
+.animiert .a-hoch { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--verz, 0s); }
+.animiert .a-blende { opacity: 0; transition: opacity 1s var(--ease); }
+.animiert .a-zeile { clip-path: inset(0 0 100% 0); transform: translateY(30px); transition: clip-path 1.1s var(--ease), transform 1.1s var(--ease); }
+.animiert .a-bild { clip-path: inset(100% 0 0 0 round var(--radius)); transition: clip-path 1.3s var(--ease); }
+.animiert .a-flaeche { opacity: 0; transform: scale(.97); transition: opacity 1s var(--ease), transform 1.1s var(--ease); }
+
+/* Sichtbar */
+.animiert .da.a-hoch, .animiert .da.a-flaeche { opacity: 1; transform: none; }
+.animiert .da.a-blende { opacity: 1; }
+.animiert .da.a-zeile { clip-path: inset(-10% -5% -20% -5%); transform: none; }
+.animiert .da.a-bild { clip-path: inset(0 0 0 0 round var(--radius)); }
+.animiert .hero-bild.da.a-bild { clip-path: inset(0 0 0 0 round 36px); }
+
+/* Linien zeichnen sich: Karten- und Schrittränder oben */
+.animiert .karte.a-hoch, .animiert .schritt.a-hoch { background-image: linear-gradient(var(--akzent), var(--akzent)); background-size: 0% 2px; background-repeat: no-repeat; background-position: 0 0; transition: opacity .9s var(--ease), transform .9s var(--ease), background-size 1.2s var(--ease); transition-delay: var(--verz, 0s); }
+.animiert .karte.da, .animiert .schritt.da { background-size: 100% 2px; }
+
+/* Hover-Effekte nach dem Erscheinen nicht verzögern */
+.animiert a.karte.da:hover { transition-delay: 0s; }
+
+
+/* ---------- Etikett neu: Linie + Text statt Kasten ---------- */
+.etikett {
+  display: inline-flex; align-items: center; gap: 12px;
+  border: 0; box-shadow: none; padding: 0; border-radius: 0;
+  color: var(--akzent); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em;
+}
+.etikett::before { content: ""; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
+.hero.klein .etikett { justify-content: center; }
+
+/* Überleitung in der roten Box */
+.box.loesung .ueberleitung {
+  color: #fff; font-weight: 500; margin-top: 22px; padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.22); margin-bottom: 26px;
+}
+.box.loesung .knopf { background: #fff; color: var(--akzent); }
+.box.loesung .knopf::before { background: var(--akzent); color: #fff; }
+.box.loesung .knopf:hover { background: #f6dedf; }
+
+/* Warum-Abschnitt: Kernsatz hervorheben */
+.unterzeile strong { color: var(--text); font-weight: 600; }
+
+/* E-Mail im Schluss-Banner */
+.banner-mail {
+  display: inline-block; color: #fff; text-decoration: none;
+  font-size: clamp(1.05rem, 3.4vw, 2.4rem); font-weight: 500; letter-spacing: -0.02em; overflow-wrap: anywhere;
+  border-bottom: 2px solid rgba(255,255,255,.4); padding-bottom: 4px; transition: border-color .2s;
+}
+.banner-mail:hover { border-color: #fff; }
+
+/* Kategorie über Projekttiteln (Referenzen) */
+.projekt-tag {
+  align-self: flex-start; margin-top: 8px; padding: 5px 12px; border-radius: 999px;
+  background: var(--akzent-hell); color: var(--akzent);
+  font-size: 0.66rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+/* Hervorgehobene Zahl-Kachel (Referenzen) */
+.karte.karte-zahl, .animiert .karte.karte-zahl.a-hoch { background: var(--rot-flaeche); background-size: auto; border: 0; color: #fff; justify-content: flex-end; min-height: 280px; }
+.karte.karte-zahl .projekt-tag { background: rgba(255,255,255,.14); color: #fff; margin-bottom: auto; }
+.karte.karte-zahl strong { font-size: clamp(3rem, 6vw, 4.6rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.karte.karte-zahl h3 { color: #fff; }
+
+/* Zwei Absätze hintereinander (Warum Niedi Motion) */
+.unterzeile:has(+ .unterzeile) { margin-bottom: 16px; }
+.unterzeile:has(+ p .knopf) { margin-bottom: 0; }
+
+/* Leitsatz (Über mich) */
+.leitsatz { font-size: clamp(1.6rem, 3.6vw, 2.8rem); line-height: 1.15; letter-spacing: -0.02em; max-width: 26ch; margin: 0 auto; text-align: center; }
+.leitsatz strong { color: var(--akzent); font-weight: 700; }
+.leitsatz-unter { text-align: center; margin-top: 22px; color: var(--grau); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
+
+/* =========================================================
+   Uhr im Hintergrund (uhr.js) – dreht sich beim Scrollen
+   ========================================================= */
+.hintergrund-uhr {
+  position: fixed; z-index: -1; pointer-events: none;
+  top: 50%; right: -18vmin; width: 92vmin; height: 92vmin;
+  transform: translateY(-46%);
+}
+.hintergrund-uhr svg { width: 100%; height: 100%; overflow: visible; }
+/* Die Blässe sitzt auf der ganzen Gruppe – keine dunklen Überlappungen */
+.hintergrund-uhr .uhr { opacity: .13; }
+.hintergrund-uhr .uhr-rand { fill: none; stroke: var(--akzent); stroke-width: 1; }
+.hintergrund-uhr .uhr-rand.fein { stroke-width: .35; opacity: .6; }
+.hintergrund-uhr .uhr-strich { stroke: var(--akzent); stroke-width: .5; opacity: .55; }
+.hintergrund-uhr .uhr-strich.gross { stroke-width: 1.6; opacity: 1; }
+.hintergrund-uhr .uhr-strich.viertel { stroke-width: 2.4; opacity: 1; }
+.hintergrund-uhr .uhr-zeiger { fill: var(--akzent); }
+.hintergrund-uhr .uhr-achse { fill: var(--akzent); }
+.hintergrund-uhr .uhr-kern { fill: var(--bg); }
+@media (max-width: 900px) {
+  .hintergrund-uhr { right: auto; left: 50%; width: 120vmin; height: 120vmin; transform: translate(-50%, -50%); }
+  .hintergrund-uhr .uhr { opacity: .09; }
+}
+
+/* =========================================================
+   Gezeichnete Linie (linien.js) – Leistungen-Seite
+   ========================================================= */
+main.mit-linie { position: relative; isolation: isolate; }
+.scroll-linie { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; pointer-events: none; overflow: visible; }
+.scroll-linie path { fill: none; stroke: var(--akzent); stroke-linecap: round; }
+.scroll-linie .linie-spur { stroke-width: 1; opacity: .07; }
+.scroll-linie .linie-strich { stroke-width: 1.5; opacity: .5; }
+.scroll-linie .linie-punkt { fill: var(--akzent); opacity: .8; transition: opacity .4s; }
+.scroll-linie .linie-hof { fill: var(--akzent); opacity: .12; transition: opacity .4s; animation: linie-puls 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes linie-puls { 0%, 100% { transform: scale(.7); } 50% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .scroll-linie .linie-hof { animation: none; } }
+
+/* Kontakt-Seite ohne Formular */
+.kontakt-karte { max-width: 620px; margin: 0 auto; }
+.kontakt-karte p { font-size: 1rem; overflow-wrap: anywhere; }
+
+/* Kompakter Kopfbereich (Leistungen) – Karten schon beim Laden anschneiden */
+.hero.klein.kompakt { padding: 56px 0 8px; }
+.hero.klein.kompakt h1 { font-size: clamp(2rem, 4.4vw, 3.6rem); }
+.hero.klein.kompakt p { margin-top: 14px; }
+.hero.klein.kompakt .etikett { margin-bottom: 16px; }
+.hero.kompakt + section { padding-top: 64px; }
+.scroll-linie .linie-spur { opacity: 0; transition: opacity 1.2s ease; }
+.scroll-linie.aktiv .linie-spur { opacity: .07; }
+
+/* =========================================================
+   Erfahrungs-Bereiche mit kleinen Vektor-Symbolen (Über mich)
+   ========================================================= */
+.bereiche-liste { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.bereiche-liste li {
+  display: flex; align-items: center; gap: 16px; padding: 14px 18px;
+  background: #fff; border: 1px solid var(--linie); border-radius: 14px;
+  font-weight: 500; font-size: .98rem;
+}
+.bereiche-liste svg { width: 44px; height: 44px; flex-shrink: 0; }
+.bereiche-liste .s  { fill: none; stroke: #1c0b0d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bereiche-liste .sr { fill: none; stroke: var(--akzent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bereiche-liste .fp.s { fill: #f3d9db; } .bereiche-liste .fw.s { fill: #fff; } .bereiche-liste .fr.s { fill: var(--akzent); }
+.bereiche-liste .fr { fill: var(--akzent); }
+.bereiche-liste .fp { fill: #f3d9db; }
+.bereiche-liste .fw { fill: #fff; }
+.bereiche-liste .fd { fill: #1c0b0d; }
+@media (max-width: 900px) { .bereiche-liste { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 540px) { .bereiche-liste { grid-template-columns: 1fr; } }
+
+/* ---------- Handy neben „Ihre Kunden sind schon dort“ ---------- */
+.sm-reihe { display: grid; grid-template-columns: 1fr auto; gap: clamp(40px, 7vw, 110px); align-items: center; margin-bottom: 64px; }
+.sm-reihe .unterzeile:last-child { margin-bottom: 0; }
+.sm-handy { position: relative; padding: 10px 24px; }
+.sm-handy::before { content: ""; position: absolute; inset: 10% -10%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(214,40,52,.22), transparent); filter: blur(20px); }
+.handy { position: relative; width: 270px; aspect-ratio: 9 / 19; padding: 9px; border-radius: 46px; background: #141213; box-shadow: 0 30px 60px -20px rgba(60,6,10,.45), inset 0 0 0 2px #2c2a2b; transform: rotate(4deg); }
+.handy-insel { position: absolute; top: 18px; left: 50%; width: 78px; height: 22px; margin-left: -39px; border-radius: 20px; background: #141213; z-index: 3; }
+.handy-screen { position: relative; height: 100%; border-radius: 38px; overflow: hidden; background: #fff; font-family: var(--schrift); color: #151515; padding: 50px 14px 0; }
+.profil-kopf { display: flex; align-items: center; gap: 14px; }
+.profil-bild { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 1rem; color: #fff; background: linear-gradient(140deg, #d62834, #5a0a10); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--akzent); }
+.profil-zahlen { flex: 1; display: flex; justify-content: space-between; text-align: center; }
+.profil-zahlen b { display: block; font-size: .82rem; font-weight: 600; }
+.profil-zahlen span { font-size: .58rem; color: var(--grau); }
+.profil-name { margin-top: 12px; font-size: .78rem; font-weight: 600; }
+.profil-bio { font-size: .64rem; color: var(--grau); margin-top: 2px; }
+.profil-knoepfe { display: flex; gap: 6px; margin-top: 12px; }
+.profil-knoepfe span { flex: 1; text-align: center; font-size: .64rem; font-weight: 500; padding: 6px 0; border-radius: 8px; background: #f0efef; }
+.profil-knoepfe span:first-child { background: var(--akzent); color: #fff; }
+.profil-raster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 16px -14px 0; }
+.profil-raster i { position: relative; aspect-ratio: 4 / 5; background: linear-gradient(160deg, #5a0a10, #22060a); }
+.profil-raster i:nth-child(2n) { background: linear-gradient(160deg, #a3121c, #4a080d); }
+.profil-raster i:nth-child(3n) { background: linear-gradient(160deg, #ead6d7, #c98b90); }
+.profil-raster i:nth-child(5) { background: radial-gradient(80% 70% at 40% 30%, rgba(214,40,52,.6), transparent 70%), linear-gradient(160deg, #5a0a10, #22060a); }
+.profil-raster i.v::after { content: ""; position: absolute; top: 7px; right: 7px; border-style: solid; border-width: 4px 0 4px 7px; border-color: transparent transparent transparent rgba(255,255,255,.9); }
+.meldungen { position: absolute; left: 10px; right: 10px; top: 46px; display: grid; }
+.meldung { grid-area: 1 / 1; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 16px; font-size: .66rem; font-weight: 500; color: #151515; background: rgba(255,255,255,.94); box-shadow: 0 10px 24px -8px rgba(0,0,0,.28), 0 0 0 1px rgba(0,0,0,.05); backdrop-filter: blur(6px); opacity: 0; }
+.meldung b { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--akzent); color: #fff; font-size: .6rem; font-weight: 600; }
+.meldung:first-child { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .handy { animation: handy-schweben 7s ease-in-out infinite; }
+  .meldung, .meldung:first-child { animation: meldung 9s ease-in-out infinite; }
+  .meldung:nth-child(2) { animation-delay: 3s; }
+  .meldung:nth-child(3) { animation-delay: 6s; }
+}
+@keyframes handy-schweben { 0%, 100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-10px); } }
+@keyframes meldung { 0% { opacity: 0; transform: translateY(-14px) scale(.96); } 5%, 28% { opacity: 1; transform: none; } 33%, 100% { opacity: 0; transform: translateY(-8px) scale(.98); } }
+@media (max-width: 860px) {
+  .sm-reihe { grid-template-columns: 1fr; }
+  .sm-handy { justify-self: center; }
+  .handy { width: 240px; }
+}
+
+/* ---------- Handy: 3D, Aufbau-Animation, Drehung beim Scrollen ---------- */
+.sm-handy { perspective: 1300px; }
+.handy-dreh { transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); will-change: transform; }
+.handy { transform-style: preserve-3d; }
+.handy::before, .handy::after { content: ""; position: absolute; inset: 0; border-radius: 46px; pointer-events: none; }
+.handy::before { background: #2b2728; transform: translateZ(-7px); }
+.handy::after { background: #0c0a0b; transform: translateZ(-14px); }
+.handy-insel, .handy-screen { transform: translateZ(1px); }
+.animiert .handy-dreh { opacity: 0; transform: translateY(110px) rotateX(calc(var(--rx, 0deg) + 32deg)) rotateY(calc(var(--ry, 0deg) - 38deg)) rotateZ(-6deg) scale(.86); transition: opacity 1s ease, transform 1.8s cubic-bezier(.16, 1, .3, 1); }
+.animiert .handy-dreh.da { opacity: 1; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.animiert .handy-dreh.fertig { transition: transform .35s ease-out; }
+
+/* ---------- Videos in Referenzen (laden erst nach Klick) ---------- */
+.video-vorschau {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; cursor: pointer;
+  border-radius: calc(var(--radius) - 8px); overflow: hidden; background: #111; margin-bottom: 6px;
+}
+.video-vorschau.hochkant { aspect-ratio: 4 / 5; }
+.video-vorschau img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease, ease); }
+.video-vorschau::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.45)); }
+.video-vorschau .play {
+  position: absolute; left: 50%; top: 50%; z-index: 1; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%;
+  background: var(--akzent); box-shadow: 0 8px 24px rgba(0,0,0,.3); transition: transform .25s;
+}
+.video-vorschau .play::before { content: ""; position: absolute; left: 25px; top: 20px; border-style: solid; border-width: 11px 0 11px 17px; border-color: transparent transparent transparent #fff; }
+.video-vorschau .video-name {
+  position: absolute; left: 12px; bottom: 10px; z-index: 1; color: #fff; text-align: left;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.video-vorschau:hover img { transform: scale(1.04); }
+.video-vorschau:hover .play, .video-vorschau:focus-visible .play { transform: scale(1.1); }
+.video-vorschau:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; }
+.video-paar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.video-paar .play { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+.video-paar .play::before { left: 18px; top: 14px; border-width: 9px 0 9px 14px; }
+
+.video-fenster {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px;
+  background: rgba(10,10,10,.88);
+}
+.video-fenster[hidden] { display: none; }
+.video-fenster .rahmen { position: relative; width: min(1100px, 100%); aspect-ratio: 16 / 9; max-height: calc(100vh - 100px); }
+.video-fenster .rahmen.hochkant { width: min(400px, 100%); aspect-ratio: auto; height: min(760px, calc(100vh - 100px)); }
+.video-fenster iframe { width: 100%; height: 100%; border: 0; border-radius: 14px; background: #000; }
+.video-fenster .zu {
+  position: absolute; top: 14px; right: 16px; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.12); color: #fff; font-size: 1.6rem; line-height: 1;
+}
+.video-fenster .zu:hover { background: rgba(255,255,255,.24); }
+
+/* ---------- „Ihre Kunden sind schon dort“ – kompakte Variante (Startseite, unter Leistungen) ---------- */
+section.sm-klein { padding: 80px 0; }
+.sm-klein h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
+.sm-klein .unterzeile { font-size: .95rem; }
+.sm-klein .sm-reihe { gap: clamp(32px, 5vw, 72px); margin-bottom: 44px; }
+.sm-klein .handy { width: 210px; }
+.sm-klein .zahl strong { font-size: clamp(2rem, 3.8vw, 3rem); }
+@media (max-width: 860px) { .sm-klein .handy { width: 200px; } }
+
+/* ---------- Leitzeile (Startseite, „Warum Niedi Motion?“) ---------- */
+.leitzeile {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 300; line-height: 1.4; letter-spacing: -0.01em;
+  color: var(--text); max-width: 34ch; margin: 8px 0 26px; padding-left: 22px; border-left: 3px solid var(--akzent);
+}
+
+/* ---------- Startscreen: Name größer, Slogan etwas kleiner ---------- */
+.hero-vor { font-size: clamp(2.2rem, 6.6vw, 5.8rem); font-weight: 700; letter-spacing: 0.04em; line-height: 1; margin-bottom: 26px; }
+.hero:not(.klein) h1 { font-size: clamp(1.5rem, 3.6vw, 3.1rem); line-height: 1.15; }
+html.pg-dunkel .pg-hero .hero-vor { color: #f2f2f0; }
+
+/* ---------- Dunkle Menüleiste (html class="pg-dunkel" auf allen Seiten) ---------- */
+html.pg-dunkel .kopf { background: rgba(11, 11, 11, 0.9); }
+html.pg-dunkel .logo { color: #f2f2f0; }
+html.pg-dunkel .menue a { color: #bdbdb9; }
+html.pg-dunkel .menue a:hover, html.pg-dunkel .menue a.aktiv { color: #fff; }
+html.pg-dunkel .menue a.knopf-menue { color: #fff; }
+html.pg-dunkel .menue-knopf { background: #fff; color: #0a0a0a; }
+@media (max-width: 900px) {
+  html.pg-dunkel .kopf nav { background: #0b0b0b; border-bottom-color: #222; }
+  html.pg-dunkel .menue a { border-bottom-color: #222; }
+}
+
+/* ---------- Startseite: großes Logo in der Mitte ---------- */
+.pg-hero .hero-logo { margin: 0 auto 18px; line-height: 0; text-shadow: none; }
+.pg-hero .hero-logo img {
+  width: min(540px, 78vw, 58svh); height: auto; margin-inline: auto;
+  filter: drop-shadow(0 24px 60px rgba(0, 0, 0, .75));
+}
+.pg-hero:not(.klein) h1 { font-size: clamp(1.35rem, 2.7vw, 2.4rem); }
+.pg-hero .hero-unter { margin: 18px auto 30px; }
+
+/* ---------- Porträtfoto: eckig, ohne Rundung ---------- */
+.platzhalter.foto { --radius: 0px; border-radius: 0; }
+
+/* ---------- Fotografie-Karte (Referenzen): Bilder aus bilder/grid, eckig ---------- */
+.foto-raster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 6px; }
+.foto-raster img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 0; background: #111; }
+
+/* ---------- Meine Kunden (Referenzen): Kachel-Raster ---------- */
+.kunden-raster { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
+h2 + .kunden-raster { margin-top: 48px; }
+.kunden-raster .karte { min-height: 230px; justify-content: flex-end; gap: 6px; }
+.kunden-raster .projekt-tag { margin: 0 0 auto; }
+.kunden-raster .kunde-breit { grid-column: span 2; }
+.kunden-raster .kunde-breit, .kunden-raster .kunde-weitere { min-height: 170px; }
+.kunden-raster .kunde strong { font-size: clamp(2.4rem, 4.2vw, 3.4rem); font-weight: 400; line-height: 1; letter-spacing: -0.03em; color: var(--akzent); margin-top: 18px; }
+.kunden-raster .kunde-bild strong { font-size: clamp(2.6rem, 4.6vw, 3.8rem); margin-top: 18px; }
+.kunden-raster .einheit { font-family: var(--schrift-klein); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); margin-bottom: 10px; }
+.kunden-raster .kunde-bild .einheit { color: rgba(255,255,255,.75); }
+.kunden-raster .kunde-gross { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+.kunden-raster .kunde-weitere, .animiert .kunden-raster .kunde-weitere.a-hoch { background: transparent; border: 1px dashed var(--akzent-linie, var(--linie)); box-shadow: none; }
+.kunden-raster .kunde-weitere h3 { color: var(--text-2); font-weight: 300; }
+@media (max-width: 900px) { .kunden-raster { grid-template-columns: 1fr 1fr; } .kunden-raster .kunde-breit { grid-column: auto; } .kunden-raster .kunde-weitere { grid-column: span 2; } }
+@media (max-width: 560px) { .kunden-raster { grid-template-columns: 1fr; } .kunden-raster .kunde-weitere { grid-column: auto; } .kunden-raster .karte { min-height: 190px; } }
+
+/* Kunden: Foto in der Otto-Kachel, Kanal-Screenshots in den kleinen Kacheln */
+.kunden-raster .kunde-bild, .animiert .kunden-raster .karte.kunde-bild.a-hoch { position: relative; overflow: hidden; isolation: isolate; min-height: 340px; }
+.kunden-raster .kunde-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; z-index: -2; }
+.kunden-raster .kunde-bild::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(42,7,10,0) 30%, rgba(59,7,11,.78) 62%, #3b070b 100%); }
+.kunden-raster .kunde-kanal { display: block; width: 100%; height: auto; border-radius: calc(var(--radius) - 8px); margin-bottom: 14px; }
+.kunden-raster .kunde .kunde-kanal + .projekt-tag { margin-bottom: 0; }
+@media (max-width: 900px) { .kunden-raster .kunde-bild, .animiert .kunden-raster .karte.kunde-bild.a-hoch { min-height: 400px; } }
+@media (max-width: 560px) { .kunden-raster .kunde-bild, .animiert .kunden-raster .karte.kunde-bild.a-hoch { min-height: 460px; } .kunden-raster .kunde-foto { object-position: center top; } }
+.kunden-raster .kunde-kathi .kunde-foto { object-position: 35% 20%; }
+
+/* Kunden: Hinweis „über Cue Media“ unter dem Namen statt Etikett oben; Bundesliga-Kachel mit Stadionfoto */
+.kunden-raster .kunde-via { font-family: var(--schrift-klein); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); }
+.kunden-raster .kunde-bild .kunde-via { color: rgba(255,255,255,.7); }
+.kunden-raster .kunde-stadion, .animiert .kunden-raster .karte.kunde-stadion.a-hoch { min-height: 240px; }
+.kunden-raster .kunde-stadion .kunde-foto { object-position: center 45%; }
+.kunden-raster .kunde-stadion::after { background: linear-gradient(180deg, rgba(42,7,10,0) 25%, rgba(59,7,11,.7) 65%, #3b070b 100%); }
+@media (max-width: 900px) { .kunden-raster .kunde-stadion, .animiert .kunden-raster .karte.kunde-stadion.a-hoch { min-height: 260px; } }
+@media (max-width: 560px) { .kunden-raster .kunde-stadion, .animiert .kunden-raster .karte.kunde-stadion.a-hoch { min-height: 240px; } .kunden-raster .kunde-stadion .kunde-foto { object-position: 60% 45%; } }
+
+/* ---------- Referenzen-Seite kompakt: kleiner Kopf, weniger Abstand, weniger Scrollen ---------- */
+.ref-kompakt .hero.klein { padding: 40px 0 0; }
+.ref-kompakt .hero.klein .etikett { margin-bottom: 10px; }
+.ref-kompakt .hero.klein h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); max-width: none; }
+.ref-kompakt .hero.klein p { margin-top: 8px; font-size: 0.98rem; }
+.ref-kompakt section { padding: 36px 0; }
+.ref-kompakt h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 0; }
+.ref-kompakt h2 + .kunden-raster { margin-top: 22px; }
+.ref-kompakt .banner { padding: clamp(36px, 5vw, 56px) clamp(24px, 5vw, 56px); }
+.ref-kompakt .banner h2 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); margin-bottom: 12px; max-width: none; }
+.ref-kompakt .banner p { margin-bottom: 24px; }
+.ref-kompakt section:last-child { padding-bottom: 64px; }
+@media (max-width: 700px) { .ref-kompakt .hero.klein { padding-top: 28px; } .ref-kompakt section { padding: 28px 0; } }
+
+/* ---------- Kunden-Karten zum Umdrehen (Referenzen, kunden.js) ---------- */
+.kunde-flip { perspective: 1400px; cursor: pointer; border-radius: var(--radius); -webkit-tap-highlight-color: transparent; }
+.kunde-flip:focus-visible { outline: 3px solid var(--akzent); outline-offset: 4px; }
+.kunde-flip-innen { position: relative; display: grid; height: 100%; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.2,.7,.2,1); }
+.kunde-flip-innen > * { grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.kunde-flip.gedreht .kunde-flip-innen { transform: rotateY(180deg); }
+.kunde-hinten {
+  transform: rotateY(180deg); position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
+  padding: 28px 28px 30px; border-radius: var(--radius); background: var(--rot-flaeche); color: #fff; overflow: hidden;
+}
+.kunde-hinten h3 { color: #fff; font-size: 1.55rem; line-height: 1.2; letter-spacing: -0.02em; }
+.kunde-hinten p { color: rgba(255,255,255,.88); font-weight: 300; font-size: 1rem; line-height: 1.55; max-width: 44ch; }
+.kunde-hinten-titel { margin-bottom: auto; font-family: var(--schrift-klein); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.kunden-raster .kunde-hinten .kunde-via { color: rgba(255,255,255,.6); font-family: var(--schrift-klein); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.kunde-dreh {
+  position: absolute; top: 16px; right: 16px; z-index: 2; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.35);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transition: transform .3s, background .3s;
+}
+.kunde-flip:hover .kunde-dreh { transform: rotate(90deg); background: var(--akzent); border-color: var(--akzent); }
+@media (prefers-reduced-motion: reduce) { .kunde-flip-innen { transition: none; } }
+
+/* ---------- Referenzen: Abschnittskopf (Nummer, Überschrift, Text rechts, Linie) ---------- */
+.ref-kopf {
+  position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap;
+  padding-bottom: 18px; margin-bottom: 26px; border-bottom: 1px solid var(--linie);
+}
+.ref-kopf::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 72px; height: 2px; background: var(--akzent); }
+.ref-kopf-titel { display: flex; align-items: flex-start; gap: 14px; }
+.ref-nr { font-family: var(--schrift-klein); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; color: var(--akzent); padding-top: .55em; }
+.ref-kompakt .ref-kopf h2 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); line-height: 1; font-weight: 600; letter-spacing: -0.035em; max-width: none; margin: 0; }
+.ref-kopf h2 .duenn { font-weight: 300; color: var(--text-2); }
+.ref-kopf-text { max-width: 36ch; color: var(--text-2); font-weight: 300; font-size: 0.95rem; line-height: 1.55; text-align: right; }
+.ref-hinweis { display: block; margin-top: 6px; font-family: var(--schrift-klein); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--akzent); }
+.ref-hinweis::before { content: "↻ "; }
+.ref-kompakt .ref-kopf + .kunden-raster { margin-top: 0; }
+@media (max-width: 700px) { .ref-kopf-text { text-align: left; } .ref-kopf { margin-bottom: 20px; } }
+
+/* ---------- Referenzen: Projekte als Bento-Raster ---------- */
+.projekte-raster {
+  display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: "doku doku reich" "garten garten comm" "kurz kurz kurz" "foto foto foto";
+}
+.projekte-raster .karte { gap: 8px; }
+.projekte-raster .karte p { max-width: 46ch; }
+.projekte-raster .projekt-tag { margin-top: 10px; }
+.pr-doku { grid-area: doku; } .pr-garten { grid-area: garten; } .pr-kurz { grid-area: kurz; }
+.pr-foto { grid-area: foto; } .pr-reich { grid-area: reich; } .pr-community { grid-area: comm; }
+
+/* breite Karten: Medien links, Text rechts */
+.pr-quer { flex-direction: row; align-items: center; gap: 28px; }
+.pr-quer .pr-medien { flex: 0 0 60%; min-width: 0; }
+.pr-quer .pr-medien .video-vorschau { margin-bottom: 0; }
+.pr-quer .pr-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pr-quer .pr-text .projekt-tag { margin-top: 0; }
+/* mehr Luft zwischen Medien und Text (die Regel .projekte-raster .karte { gap: 8px } hat vorher gewonnen) */
+.projekte-raster .pr-quer { gap: clamp(28px, 3.2vw, 48px); padding: 20px clamp(28px, 3.5vw, 48px) 20px 20px; }
+.projekte-raster .pr-quer .pr-text { gap: 12px; padding: 12px 0; }
+.projekte-raster .pr-quer .pr-text h3 { font-size: clamp(1.4rem, 1.9vw, 1.75rem); line-height: 1.15; }
+.projekte-raster .pr-quer .pr-text p { line-height: 1.65; }
+.projekte-raster .pr-doku .pr-medien, .projekte-raster .pr-garten .pr-medien { flex-basis: 54%; }
+
+
+/* Gartencoach: Play-Knopf unten, damit er die Schrift im Thumbnail nicht verdeckt */
+.pr-garten .video-vorschau .play { top: 80%; }
+
+/* Kurzfilme und Fotos über die ganze Breite */
+.pr-kurz .pr-medien, .pr-foto .pr-medien { flex-basis: 64%; }
+.pr-foto .foto-raster { grid-template-columns: repeat(8, 1fr); margin-bottom: 0; }
+
+/* Zahl-Kacheln */
+.projekte-raster .pr-zahl, .animiert .projekte-raster .karte.pr-zahl.a-hoch { min-height: 0; justify-content: flex-end; }
+.projekte-raster .pr-zahl strong { font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; margin-top: 14px; }
+.projekte-raster .pr-zahl .einheit { font-family: var(--schrift-klein); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); margin-bottom: 6px; }
+.projekte-raster .pr-zahl h3 { font-size: 1.25rem; }
+.projekte-raster .pr-zahl .projekt-tag { margin: 0 0 auto; }
+.pr-reich p { color: rgba(255,255,255,.85); }
+.pr-reich .einheit { color: rgba(255,255,255,.75) !important; }
+.pr-community strong { color: var(--akzent); }
+
+@media (max-width: 1000px) {
+  .projekte-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "doku doku" "garten garten" "kurz kurz" "foto foto" "reich comm"; }
+}
+@media (max-width: 700px) {
+  .projekte-raster { grid-template-columns: 1fr; grid-template-areas: "doku" "garten" "kurz" "foto" "reich" "comm"; }
+  .pr-quer, .projekte-raster .pr-quer { flex-direction: column; align-items: stretch; gap: 8px; padding: 16px 16px 26px; }
+  .projekte-raster .pr-quer .pr-text { padding: 4px 8px 0; gap: 8px; }
+  .projekte-raster .pr-quer .pr-medien { flex: none; }
+  .pr-quer .pr-medien { flex: none; margin-bottom: 4px; }
+  .pr-quer .pr-text .projekt-tag { margin-top: 10px; }
+  .pr-foto .foto-raster { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Standorte im Kopf neben dem Logo (leicht) */
+.kopf .standorte { margin-right: auto; font-size: 0.78rem; font-weight: 300; letter-spacing: 0.08em; color: #8a8a8a; white-space: nowrap; }
+html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
+@media (max-width: 400px) { .kopf .standorte { font-size: 0.7rem; letter-spacing: 0.04em; } }
+
+.platzhalter.foto > span { position: absolute; inset: 0; display: grid; place-items: center; color: var(--grau); font-size: 0.9rem; }
+
+/* ---------- Tobi²: Tobias Wallner (Über uns) ---------- */
+.werdegang { list-style: none; display: grid; gap: 6px; margin: 22px 0 14px; font-weight: 300; }
+.werdegang li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+.werdegang span, .werkzeuge span { font-family: var(--schrift-klein); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--akzent); padding-top: 4px; }
+.werkzeuge span { display: block; padding: 0; margin-bottom: 2px; }
+.foto-paar { display: grid; grid-template-columns: 1.33fr 1fr; gap: 6px; margin-top: 26px; align-items: stretch; }
+.foto-paar img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; max-height: 300px; }
+
+/* ---------- Tobi²: Referenzen, neue Karten ---------- */
+@media (min-width: 901px) { .kunden-raster .kunde-weitere { grid-column: 1 / -1; } }
+@media (max-width: 900px) and (min-width: 561px) { .kunden-raster .kunde-breit { grid-column: span 2; } }
+.kunden-raster .kunde-oel .kunde-foto { object-position: center 30%; }
+.projekte-raster {
+  grid-template-areas: "doku doku reich" "garten garten comm" "tiktok tiktok tiktok" "fusion fusion fusion" "kurz kurz kurz" "foto foto foto";
+}
+.pr-tiktok { grid-area: tiktok; } .pr-fusion { grid-area: fusion; }
+.projekte-raster .pr-tiktok .pr-medien { flex-basis: 48%; }
+.tt-trio, .video-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tt-kachel { position: relative; display: block; overflow: hidden; border-radius: calc(var(--radius) - 8px); background: #111; }
+.tt-kachel img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; transition: transform .4s ease; }
+.tt-kachel:hover img { transform: scale(1.04); }
+.video-trio .video-vorschau { margin-bottom: 0; }
+.tt-trio .play, .video-trio .play { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+.tt-trio .play::before, .video-trio .play::before { left: 15px; top: 12px; border-width: 8px 0 8px 12px; }
+@media (max-width: 1000px) {
+  .projekte-raster { grid-template-areas: "doku doku" "garten garten" "tiktok tiktok" "fusion fusion" "kurz kurz" "foto foto" "reich comm"; }
+}
+@media (max-width: 700px) {
+  .projekte-raster { grid-template-areas: "doku" "garten" "tiktok" "fusion" "kurz" "foto" "reich" "comm"; }
+}
+.tt-kachel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.45)); }
+.tt-kachel .play { position: absolute; left: 50%; top: 50%; z-index: 1; border-radius: 50%; background: var(--akzent); box-shadow: 0 8px 24px rgba(0,0,0,.3); transition: transform .25s; }
+.tt-kachel .play::before { content: ""; position: absolute; border-style: solid; border-color: transparent transparent transparent #fff; }
+.tt-kachel .video-name { position: absolute; left: 10px; bottom: 9px; z-index: 1; color: #fff; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.tt-kachel:hover .play { transform: scale(1.1); }
+.kontakt-paar { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.kontakt-paar .kontakt-karte { max-width: none; margin: 0; }
+
+/* ---------- Tobi²: Ölmühle-Ads (Referenzen) ---------- */
+.pr-oel { grid-area: oel; }
+.projekte-raster { grid-template-areas: "doku doku reich" "garten garten comm" "oel oel oel" "tiktok tiktok tiktok" "fusion fusion fusion" "kurz kurz kurz" "foto foto foto"; }
+.projekte-raster .pr-oel .pr-medien { flex-basis: 40%; }
+.ad-paar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ad-paar figure { margin: 0; }
+.ad-paar video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #111; border-radius: calc(var(--radius) - 8px); }
+.ad-paar figcaption { font-family: var(--schrift-klein); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); margin-top: 6px; }
+@media (max-width: 1000px) {
+  .projekte-raster { grid-template-areas: "doku doku" "garten garten" "oel oel" "tiktok tiktok" "fusion fusion" "kurz kurz" "foto foto" "reich comm"; }
+}
+@media (max-width: 700px) {
+  .projekte-raster { grid-template-areas: "doku" "garten" "oel" "tiktok" "fusion" "kurz" "foto" "reich" "comm"; }
+}
+
+/* ---------- Tobi²: Startseite, beide Porträts ---------- */
+.duo-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 520px; justify-self: center; }
+.duo-fotos figure { margin: 0; }
+.duo-fotos .platzhalter.foto { max-width: none; }
+.duo-fotos figcaption { font-family: var(--schrift-klein); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); margin-top: 8px; }
+
+/* ---------- Tobi²: Warum Tobi² – Skills beider ---------- */
+.skills-paar { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 36px; }
+.skills { border: 1px solid var(--linie); padding: 28px 30px; border-radius: var(--radius); background: #fff; }
+.skills h3 { font-size: 1.35rem; }
+.skills-rolle { font-family: var(--schrift-klein); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--akzent); margin: 4px 0 16px; }
+.skills ul { list-style: none; display: grid; gap: 8px; font-weight: 300; color: var(--text-2); }
+.skills li { padding-left: 18px; position: relative; }
+.skills li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 8px; height: 2px; background: var(--akzent); }
+
+/* ---------- Tobi²: Kunden-Karte Ölmühle ---------- */
+.kunden-raster .kunde-bild .kunde-ergebnis { margin: 4px 0 0; color: #fff; font-size: 0.8rem; }
+.kontakt-hinweis { font-size: 0.85rem !important; color: var(--grau); font-style: italic; }
+.kontakt-paar { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+/* ---------- Tobi²: Fotos bei den Kontakt-Namen (eckig, wie die Porträts) ---------- */
+.kontakt-kopf { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.kontakt-bilder { display: flex; flex: none; }
+.kontakt-bilder img { width: 56px; height: 56px; object-fit: cover; object-position: center top; border-radius: 0; }
+.kontakt-bilder img + img { margin-left: -12px; box-shadow: -3px 0 0 #fff; }
+
+/* =========================================================
+   Tobi²: Projekte kompakt (2026-12-05) – Karten mit Medien oben, Text darunter,
+   festes 3-Spalten-Raster statt einer breiten Karte pro Zeile
+   ========================================================= */
+.projekte-raster {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: "doku garten kurz" "oel tiktok tiktok" "fusion fusion reich" "foto foto comm";
+}
+.projekte-raster .pr-quer { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 14px; padding: 14px 14px 20px; }
+.projekte-raster .pr-quer .pr-medien { flex: none; width: 100%; }
+.projekte-raster .pr-quer .pr-text { padding: 0 6px; gap: 6px; }
+.projekte-raster .pr-quer .pr-text h3 { font-size: 1.2rem; line-height: 1.2; }
+.projekte-raster .pr-quer .pr-text p { font-size: 0.9rem; line-height: 1.55; max-width: none; }
+.projekte-raster .pr-quer .projekt-tag { margin-top: 0; }
+.projekte-raster .pr-tiktok .tt-kachel img { aspect-ratio: 1 / 1; object-position: center 30%; }
+.projekte-raster .pr-oel .ad-paar video { aspect-ratio: 3 / 4; }
+.projekte-raster .pr-zahl { padding: 22px 24px; }
+@media (max-width: 1000px) {
+  .projekte-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "doku garten" "kurz reich" "tiktok tiktok" "oel comm" "fusion fusion" "foto foto"; }
+}
+@media (max-width: 700px) {
+  .projekte-raster { grid-template-columns: 1fr; grid-template-areas: "doku" "garten" "kurz" "oel" "tiktok" "fusion" "foto" "reich" "comm"; }
+  .projekte-raster .pr-oel .ad-paar { max-width: 420px; }
+  .pr-foto .foto-raster { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---------- Tobi²: TikTok-Karte nur ein Bild, normale Kartengröße ---------- */
+.projekte-raster {
+  grid-template-areas: "doku garten kurz" "oel tiktok reich" "fusion fusion comm" "foto foto foto";
+}
+.projekte-raster .pr-tiktok .tt-kachel img { aspect-ratio: 4 / 3; object-position: center 40%; }
+@media (max-width: 1000px) {
+  .projekte-raster { grid-template-areas: "doku garten" "kurz oel" "tiktok reich" "fusion fusion" "comm comm" "foto foto"; }
+}
+@media (max-width: 700px) {
+  .projekte-raster { grid-template-areas: "doku" "garten" "kurz" "oel" "tiktok" "fusion" "foto" "reich" "comm"; }
+}
+@media (min-width: 1001px) {
+  .projekte-raster .pr-foto { flex-direction: row; align-items: center; gap: 32px; padding: 14px 36px 14px 14px; }
+  .projekte-raster .pr-foto .pr-medien { flex: 0 0 68%; width: auto; }
+}
+
+/* ---------- Tobi²: Reihenfolge Projekte (Fusion Lab und Fotografie weiter oben) ---------- */
+.projekte-raster {
+  grid-template-areas: "doku garten reich" "fusion fusion comm" "foto foto foto" "oel tiktok kurz";
+}
+@media (max-width: 1000px) {
+  .projekte-raster { grid-template-areas: "doku garten" "reich comm" "fusion fusion" "foto foto" "oel tiktok" "kurz kurz"; }
+}
+@media (max-width: 700px) {
+  .projekte-raster { grid-template-areas: "doku" "garten" "reich" "fusion" "comm" "foto" "oel" "tiktok" "kurz"; }
+}
+/* 2. Reihe: kleine Karte zuerst, damit es abwechselt */
+@media (min-width: 1001px) { .projekte-raster { grid-template-areas: "doku garten reich" "comm fusion fusion" "foto foto foto" "oel tiktok kurz"; } }
+/* Ölmühle nach oben, Diplomarbeit (Doku) nach unten getauscht */
+.projekte-raster { grid-template-areas: "oel garten reich" "comm fusion fusion" "foto foto foto" "doku tiktok kurz"; }
+@media (max-width: 1000px) { .projekte-raster { grid-template-areas: "oel garten" "reich comm" "fusion fusion" "foto foto" "doku tiktok" "kurz kurz"; } }
+@media (max-width: 700px) { .projekte-raster { grid-template-areas: "oel" "garten" "reich" "fusion" "comm" "foto" "doku" "tiktok" "kurz"; } }
+
+/* ---------- Tobi²: Reichweite klein neben „Unsere Projekte“, Karte entfernt ---------- */
+.ref-kopf-titel { flex-wrap: wrap; }
+.ref-reichweite { align-self: center; font-family: var(--schrift-klein); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--akzent); background: var(--akzent-hell); padding: 6px 12px; border-radius: 999px; white-space: nowrap; margin-left: 4px; }
+.projekte-raster { grid-template-areas: "oel garten tiktok" "comm fusion fusion" "foto foto foto" "doku kurz kurz"; }
+@media (max-width: 1000px) { .projekte-raster { grid-template-areas: "oel garten" "tiktok comm" "fusion fusion" "foto foto" "doku kurz"; } }
+@media (max-width: 700px) { .projekte-raster { grid-template-areas: "oel" "garten" "tiktok" "comm" "fusion" "foto" "doku" "kurz"; } }
+/* Doku nach oben, TikTok nach unten getauscht */
+.projekte-raster { grid-template-areas: "oel garten doku" "comm fusion fusion" "foto foto foto" "tiktok kurz kurz"; }
+@media (max-width: 1000px) { .projekte-raster { grid-template-areas: "oel garten" "doku comm" "fusion fusion" "foto foto" "tiktok kurz"; } }
+@media (max-width: 700px) { .projekte-raster { grid-template-areas: "oel" "garten" "doku" "comm" "fusion" "foto" "tiktok" "kurz"; } }
+/* Gartencoach zuerst */
+.projekte-raster { grid-template-areas: "garten oel doku" "comm fusion fusion" "foto foto foto" "tiktok kurz kurz"; }
+@media (max-width: 1000px) { .projekte-raster { grid-template-areas: "garten oel" "doku comm" "fusion fusion" "foto foto" "tiktok kurz"; } }
+@media (max-width: 700px) { .projekte-raster { grid-template-areas: "garten" "oel" "doku" "comm" "fusion" "foto" "tiktok" "kurz"; } }
+
+/* ---------- Tobi²: Ourtopia-Vorschaubilder in der Community-Karte ---------- */
+.projekte-raster .pr-community .projekt-tag { margin: 0; }
+.ourtopia-bilder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+.ourtopia-bilder img { width: 100%; aspect-ratio: 9 / 10; object-fit: cover; border-radius: calc(var(--radius) - 12px); transition: transform .3s; }
+.ourtopia-bilder:hover img { transform: scale(1.03); }
+.projekte-raster .pr-community strong { margin-top: 8px; }
+.ourtopia-links { font-family: var(--schrift-klein); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px; }
+.ourtopia-links a { color: var(--akzent); text-decoration: none; }
+.ourtopia-links a:hover { text-decoration: underline; }
+
+/* ---------- Tobi²: Über uns kompakt – beide nebeneinander ---------- */
+.personen { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.person { border: 1px solid var(--linie); background: #fff; border-radius: var(--radius); padding: 26px 28px 22px; }
+.person-kopf { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; }
+.person-foto { flex: none; width: 96px; aspect-ratio: 4 / 5; overflow: hidden; background: #111; }
+.person-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.person h2 { font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.15; margin: 0; }
+.person-rolle { font-family: var(--schrift-klein); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--akzent); margin-top: 6px; }
+.person > p { color: var(--text-2); font-weight: 300; font-size: 0.93rem; line-height: 1.6; margin-bottom: 10px; }
+/* Über uns: kleinere Abstände zwischen den Abschnitten */
+.ueber-kompakt > section:not(.hero) { padding-top: 56px; padding-bottom: 56px; }
+.ueber-kompakt > section.personen-abschnitt { padding-top: 24px; }
+.ueber-kompakt .bereiche-liste { margin-top: 20px; }
+
+/* ---------- Tobi²: Über uns – große Fotos, Name auf dem Bild (ersetzt die Kartenoptik) ---------- */
+.personen { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(28px, 4vw, 56px); }
+.person { border: 0; background: none; border-radius: 0; padding: 0; }
+.person-bild { position: relative; overflow: hidden; aspect-ratio: 1 / 1; background: #111; margin-bottom: 22px; }
+.person-bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; transition: transform .8s ease; }
+.person:hover .person-bild img { transform: scale(1.03); }
+.person-bild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(10,10,10,.82) 100%); }
+.person-name { position: absolute; left: 24px; right: 24px; bottom: 20px; z-index: 1; color: #fff; }
+.person-name h2 { color: #fff; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.1; margin: 0; }
+.person-name .person-rolle { color: #ff6b72; margin-top: 8px; }
+.person > p { font-size: 0.95rem; margin-bottom: 12px; max-width: 58ch; }
+
+/* =========================================================
+   Tobi²: Seite „Ablauf“ – Zeitstrahl mit 5 Schritten
+   ========================================================= */
+.ablauf-abschnitt { padding-top: 24px; }
+.ablauf { list-style: none; position: relative; max-width: 860px; margin: 0 auto; display: grid; gap: 18px; counter-reset: none; }
+.ablauf::before { content: ""; position: absolute; left: 35px; top: 36px; bottom: 36px; width: 2px; background: linear-gradient(180deg, var(--akzent) 0%, var(--akzent-linie, var(--linie)) 100%); }
+.ablauf-schritt { position: relative; display: grid; grid-template-columns: 72px 1fr; gap: 28px; align-items: start; }
+.ablauf-nr {
+  position: relative; z-index: 1; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--rot-flaeche); color: #fff; font-weight: 600; font-size: 1.25rem; letter-spacing: -0.02em;
+  box-shadow: 0 0 0 8px var(--bg), 0 10px 24px rgba(107, 12, 19, .25);
+}
+.ablauf-inhalt { background: #fff; border: 1px solid var(--linie); border-radius: var(--radius); padding: 22px 28px 24px; transition: transform .3s, box-shadow .3s; }
+.ablauf-schritt:hover .ablauf-inhalt { transform: translateX(4px); box-shadow: 0 14px 34px rgba(0,0,0,.06); }
+.ablauf-meta { font-family: var(--schrift-klein); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--akzent); }
+.ablauf-inhalt h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); line-height: 1.15; margin: 6px 0 8px; }
+.ablauf-inhalt p { color: var(--text-2); font-weight: 300; line-height: 1.6; max-width: 60ch; }
+@media (max-width: 600px) {
+  .ablauf::before { left: 23px; }
+  .ablauf-schritt { grid-template-columns: 48px 1fr; gap: 16px; }
+  .ablauf-nr { width: 48px; height: 48px; font-size: 1rem; box-shadow: 0 0 0 6px var(--bg); }
+  .ablauf-inhalt { padding: 18px 20px; }
+}
+.ablauf-varianten { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.ablauf-varianten > div { background: var(--akzent-karte, #fbf7f7); border: 1px solid var(--akzent-linie, var(--linie)); border-radius: calc(var(--radius) - 10px); padding: 14px 16px; }
+.ablauf-varianten b { display: block; font-family: var(--schrift-klein); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--akzent); margin-bottom: 4px; }
+.ablauf-varianten p { font-size: 0.92rem; }
+@media (max-width: 600px) { .ablauf-varianten { grid-template-columns: 1fr; } }
+/* Linie nur zwischen den Kreisen, nicht unter dem letzten Schritt */
+.ablauf::before { display: none; }
+.ablauf-schritt:not(:last-child)::after { content: ""; position: absolute; left: 35px; top: 72px; bottom: -18px; width: 2px; background: var(--akzent); opacity: .55; }
+@media (max-width: 600px) { .ablauf-schritt:not(:last-child)::after { left: 23px; top: 48px; } }
+
+/* Crunchies: Hochformat-Video als eigene Projektkarte */
+.projekte-raster .pr-crunch { grid-area: crunch; }
+.projekte-raster .pr-crunch .hoch-video { margin: 0; }
+.projekte-raster .pr-crunch video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #000; }
+.projekte-raster { grid-template-areas: "garten oel doku" "comm fusion fusion" "foto foto foto" "tiktok crunch kurz"; }
+.projekte-raster .pr-kurz .video-paar { grid-template-columns: 1fr; }
+@media (max-width: 1000px) {
+  .projekte-raster { grid-template-areas: "garten oel" "doku comm" "fusion fusion" "foto foto" "tiktok crunch" "kurz kurz"; }
+  .projekte-raster .pr-kurz .video-paar { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .projekte-raster { grid-template-areas: "garten" "oel" "doku" "comm" "fusion" "foto" "tiktok" "crunch" "kurz"; }
+  .projekte-raster .pr-crunch .hoch-video { max-width: 420px; }
+}
+
+/* Kurzfilme: Train (Hochformat-Video) über Tupac */
+.projekte-raster .pr-kurz .hoch-video { margin: 0; }
+.projekte-raster .pr-kurz video { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #000; }
+@media (max-width: 1000px) and (min-width: 701px) {
+  .projekte-raster .pr-kurz .video-paar { align-items: start; }
+}
+.projekte-raster .pr-tiktok .tt-kachel img { aspect-ratio: 4 / 5; object-position: center 35%; }
+
+/* Pommes zuerst; Kurzfilme: Train im vollen Hochformat links, Tupac und Text rechts */
+@media (min-width: 1001px) {
+  .projekte-raster { grid-template-areas: "crunch kurz kurz" "garten oel doku" "comm fusion fusion" "tiktok foto foto"; }
+  .projekte-raster .pr-kurz { display: grid; grid-template-columns: 43% 1fr; grid-template-rows: auto 1fr; column-gap: 22px; row-gap: 14px; align-items: start; }
+  .projekte-raster .pr-kurz .pr-medien, .projekte-raster .pr-kurz .video-paar { display: contents; }
+  .projekte-raster .pr-kurz .hoch-video { grid-column: 1; grid-row: 1 / span 2; }
+  .projekte-raster .pr-kurz .video-vorschau { grid-column: 2; grid-row: 1; }
+  .projekte-raster .pr-kurz .pr-text { grid-column: 2; grid-row: 2; }
+  .projekte-raster .pr-tiktok .tt-kachel img { aspect-ratio: 4 / 3; object-position: center 40%; }
+}
+.projekte-raster .pr-kurz video { aspect-ratio: 9 / 16; }
+@media (max-width: 1000px) and (min-width: 701px) {
+  .projekte-raster { grid-template-areas: "crunch tiktok" "kurz kurz" "garten oel" "doku comm" "fusion fusion" "foto foto"; }
+  .projekte-raster .pr-kurz { display: grid; grid-template-columns: 260px 1fr; grid-template-rows: auto 1fr; column-gap: 22px; row-gap: 14px; align-items: start; }
+  .projekte-raster .pr-kurz .pr-medien, .projekte-raster .pr-kurz .video-paar { display: contents; }
+  .projekte-raster .pr-kurz .hoch-video { grid-column: 1; grid-row: 1 / span 2; }
+  .projekte-raster .pr-kurz .video-vorschau { grid-column: 2; grid-row: 1; }
+  .projekte-raster .pr-kurz .pr-text { grid-column: 2; grid-row: 2; }
+}
+@media (max-width: 700px) {
+  .projekte-raster { grid-template-areas: "crunch" "kurz" "garten" "oel" "doku" "comm" "fusion" "foto" "tiktok"; }
+  .projekte-raster .pr-kurz .video-paar { grid-template-columns: 1fr; justify-items: center; }
+  .projekte-raster .pr-kurz .hoch-video { width: 100%; max-width: 280px; }
+  .projekte-raster .pr-kurz .video-vorschau { width: 100%; }
+}
+
+/* ---------- Logo (seit 05.12.2026): Icon in der Kopfzeile, ganzes Logo auf der Startseite und in der Fußzeile ---------- */
+.logo-icon img { height: 40px; width: auto; margin: -4px 0; }
+.pg-hero .hero-logo img { width: min(380px, 70vw, 42svh); }
+.fuss .fuss-logo { width: 220px; margin: 0 0 20px; }
+
+/* Crunchies gleich groß wie die anderen Karten, Kurzfilme wieder unten neben TikTok */
+.projekte-raster .pr-crunch video { aspect-ratio: 4 / 3; object-position: center 55%; }
+@media (min-width: 1001px) {
+  .projekte-raster { grid-template-areas: "crunch garten oel" "comm fusion fusion" "doku foto foto" "tiktok kurz kurz"; }
+  .projekte-raster .pr-kurz { grid-template-columns: 36% 1fr; }
+}
+@media (max-width: 1000px) and (min-width: 701px) {
+  .projekte-raster { grid-template-areas: "crunch garten" "oel doku" "comm tiktok" "fusion fusion" "foto foto" "kurz kurz"; }
+}
+@media (max-width: 700px) {
+  .projekte-raster { grid-template-areas: "crunch" "garten" "oel" "doku" "comm" "fusion" "foto" "tiktok" "kurz"; }
+}
+.projekte-raster .pr-crunch video { aspect-ratio: 3 / 2; object-position: center 45%; }
+@media (min-width: 1001px) {
+  .projekte-raster .pr-kurz { grid-template-columns: 30% 1fr; }
+  .projekte-raster .pr-foto { flex-direction: column; align-items: stretch; gap: 14px; padding: 14px 14px 20px; }
+  .projekte-raster .pr-foto .pr-medien { flex: none; width: 100%; }
+  .projekte-raster .pr-foto .foto-raster { grid-template-columns: repeat(8, 1fr); }
+}
+
+/* Crunchies: ganzes Hochformat ohne Beschnitt, mittig auf unscharfem Hintergrund (Karte bleibt gleich groß) */
+.projekte-raster .pr-crunch .hoch-video { position: relative; overflow: hidden; aspect-ratio: 3 / 2; background: #111; }
+.projekte-raster .pr-crunch .hoch-video::before { content: ""; position: absolute; inset: -30px; background: url(bilder/crunchies/crunchies-poster.webp) center / cover; filter: blur(22px) brightness(0.55); }
+.projekte-raster .pr-crunch video { position: relative; height: 100%; width: auto; aspect-ratio: 3 / 4; margin: 0 auto; object-fit: contain; background: transparent; }
+@media (max-width: 700px) {
+  .projekte-raster .pr-crunch .hoch-video { aspect-ratio: 4 / 3; max-width: none; }
+}
