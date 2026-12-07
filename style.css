@@ -1101,3 +1101,11 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
 @media (max-width: 700px) {
   .projekte-raster .pr-crunch .hoch-video { aspect-ratio: 4 / 3; max-width: none; }
 }
+
+/* Handy (2026-12-07): Spalte darf nie breiter als der Bildschirm werden.
+   Mit "1fr" hat die Videobreite (540 px) die Karte auf 570 px aufgebläht, dadurch ließ sich die Seite herauszoomen. */
+@media (max-width: 700px) {
+  .projekte-raster { grid-template-columns: minmax(0, 1fr); }
+  .projekte-raster > * { min-width: 0; }
+  .projekte-raster video, .projekte-raster img { max-width: 100%; }
+}
