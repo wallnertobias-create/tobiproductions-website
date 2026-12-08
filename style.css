@@ -1136,8 +1136,24 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
   .projekte-raster .pr-community h3 { font-size: 1.1rem; }
 }
 
-/* Cue Media: eine Kundenkarte statt drei (2026-12-08) */
-.kunden-raster .kunde-cue .kunde-stadion, .animiert .kunden-raster .kunde-cue .karte.kunde-stadion.a-hoch { min-height: 340px; }
-.kunden-raster .kunde-cue .kunde-ergebnis { margin-bottom: 6px; }
-@media (max-width: 900px) and (min-width: 561px) { .kunden-raster .kunde-cue { grid-column: span 2; } .kunden-raster .kunde-cue .kunde-stadion, .animiert .kunden-raster .kunde-cue .karte.kunde-stadion.a-hoch { min-height: 260px; } }
-@media (max-width: 700px) { .kunden-raster .kunde-cue .kunde-stadion, .animiert .kunden-raster .kunde-cue .karte.kunde-stadion.a-hoch { min-height: 280px; } }
+/* Kunden: eigene Kunden + Bereich "Für Cue Media" (2026-12-08) */
+.kunden-raster.kunden-eigene { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cue-block { margin-top: 18px; padding: 22px; border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); }
+.cue-kopf { display: flex; align-items: center; gap: 18px 40px; margin-bottom: 18px; padding: 2px 4px 0; }
+.cue-name { flex: 0 0 auto; display: flex; flex-direction: column; gap: 2px; }
+.cue-etikett { align-self: flex-start; font-family: var(--schrift-klein); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--akzent); background: var(--akzent-hell); padding: 5px 11px; border-radius: 999px; margin-bottom: 8px; }
+.cue-name h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.1; margin: 0; }
+.cue-art { font-family: var(--schrift-klein); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grau); }
+.cue-kopf p { margin: 0; max-width: 520px; color: var(--text-2); font-size: 0.95rem; line-height: 1.55; border-left: 2px solid var(--akzent); padding-left: 18px; }
+.cue-raster .kunde-stadion, .animiert .cue-raster .karte.kunde-stadion.a-hoch { min-height: 340px; }
+@media (max-width: 900px) and (min-width: 561px) {
+  .cue-raster .kunde-flip:last-child { grid-column: span 2; }
+  .cue-raster .kunde-stadion, .animiert .cue-raster .karte.kunde-stadion.a-hoch { min-height: 260px; }
+}
+@media (max-width: 700px) {
+  .cue-block { padding: 14px; margin-top: 12px; }
+  .cue-kopf { flex-direction: column; align-items: flex-start; margin-bottom: 14px; }
+  .cue-kopf p { font-size: 0.88rem; padding-left: 14px; }
+  .cue-raster .kunde-stadion, .animiert .cue-raster .karte.kunde-stadion.a-hoch { min-height: 180px; }
+}
+@media (max-width: 560px) { .kunden-raster.kunden-eigene { grid-template-columns: minmax(0, 1fr); } }
