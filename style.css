@@ -1157,6 +1157,12 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
   .cue-raster .kunde-stadion, .animiert .cue-raster .karte.kunde-stadion.a-hoch { min-height: 180px; }
 }
 @media (max-width: 560px) { .kunden-raster.kunden-eigene { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 901px) {
+  .kunden-eigene .kunde-bild, .animiert .kunden-eigene .karte.kunde-bild.a-hoch { min-height: 270px; }
+  .kunden-eigene .kunde-bild strong { font-size: clamp(2.2rem, 3.6vw, 3rem); margin-top: 10px; }
+  .kunden-eigene .kunde-gross { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
+  .kunden-eigene .kunde-foto { object-position: center 22%; }
+}
 
 /* Salzburg Insider: Projekt ganz oben, so groß wie The Fusion Lab (2 Spalten) (2026-12-08) */
 .projekte-raster .pr-insider { grid-area: insider; }
