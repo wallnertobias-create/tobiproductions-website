@@ -1189,3 +1189,9 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
   .pr-insider .ins-bio { display: none; }
   .pr-insider .pr-text { padding-right: 0; }
 }
+
+/* Startseite: Porträts am Desktop größer, Handy/Tablet unverändert (2026-12-08) */
+@media (min-width: 901px) {
+  .intro:has(.duo-fotos) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 60px); }
+  .duo-fotos { max-width: none; gap: 14px; }
+}
