@@ -1158,36 +1158,35 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
 }
 @media (max-width: 560px) { .kunden-raster.kunden-eigene { grid-template-columns: minmax(0, 1fr); } }
 
-/* Salzburg Insider: Projekt ganz oben über die volle Breite (2026-12-08) */
-.projekte-raster .pr-insider { grid-area: insider; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; }
-.projekte-raster { grid-template-areas: "insider insider insider" "crunch garten oel" "comm fusion fusion" "doku foto foto" "tiktok kurz kurz"; }
-.pr-insider .ins-medien { display: flex; flex-direction: column; gap: 16px; color: inherit; text-decoration: none; }
-.pr-insider .ins-profil { display: flex; align-items: center; gap: 18px; }
-.pr-insider .ins-logo { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; box-shadow: -5px -3px 0 0 var(--akzent); }
-.pr-insider .ins-daten { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.pr-insider .ins-daten > b { font-size: 1.05rem; font-weight: 600; }
-.pr-insider .ins-zahlen { display: flex; gap: 16px; font-size: 0.85rem; color: var(--text-2); }
+/* Salzburg Insider: Projekt ganz oben, so groß wie The Fusion Lab (2 Spalten) (2026-12-08) */
+.projekte-raster .pr-insider { grid-area: insider; }
+.projekte-raster { grid-template-areas: "insider insider crunch" "garten oel doku" "comm fusion fusion" "foto foto foto" "tiktok kurz kurz"; }
+.pr-insider .ins-medien { display: flex; flex-direction: column; gap: 12px; color: inherit; text-decoration: none; }
+.pr-insider .ins-profil { display: flex; align-items: center; gap: 14px; }
+.pr-insider .ins-logo { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; box-shadow: -4px -2px 0 0 var(--akzent); }
+.pr-insider .ins-daten { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pr-insider .ins-daten > b { font-size: 0.98rem; font-weight: 600; }
+.pr-insider .ins-zahlen { display: flex; gap: 14px; font-size: 0.82rem; color: var(--text-2); }
 .pr-insider .ins-zahlen b { color: var(--text); font-weight: 600; }
-.pr-insider .ins-bio { font-size: 0.8rem; color: var(--grau); }
+.pr-insider .ins-bio { display: none; }
 .pr-insider .ins-raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; border-radius: calc(var(--radius) - 8px); overflow: hidden; }
-.pr-insider .ins-raster img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .4s ease; }
+.pr-insider .ins-raster img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; transition: transform .4s ease; }
 .pr-insider .ins-medien:hover .ins-raster img { transform: scale(1.03); }
-.pr-insider .pr-text { padding-right: 12px; }
-.pr-insider .ins-rekord { display: flex; align-items: center; gap: 14px; margin: 14px 0 6px; }
-.pr-insider .ins-rekord strong { font-size: clamp(2.6rem, 4.4vw, 3.6rem); font-weight: 400; line-height: 1; letter-spacing: -0.03em; color: var(--akzent); }
-.pr-insider .ins-rekord span { font-family: var(--schrift-klein); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); line-height: 1.45; }
-.pr-insider .pr-text p + p { margin-top: 8px; }
+.pr-insider .pr-text { display: grid; grid-template-columns: auto 1fr; column-gap: 28px; align-items: center; }
+.pr-insider .pr-text .projekt-tag { grid-column: 1 / -1; justify-self: start; }
+.pr-insider .ins-rekord { grid-row: span 2; display: flex; flex-direction: column; gap: 4px; margin: 6px 0 0; padding-right: 28px; border-right: 1px solid var(--linie); }
+.pr-insider .ins-rekord strong { font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 400; line-height: 1; letter-spacing: -0.03em; color: var(--akzent); }
+.pr-insider .ins-rekord span { font-family: var(--schrift-klein); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); line-height: 1.45; }
+.pr-insider .pr-text h3 { margin-top: 6px; }
 @media (max-width: 1000px) and (min-width: 701px) {
   .projekte-raster { grid-template-areas: "insider insider" "crunch garten" "oel doku" "comm tiktok" "fusion fusion" "foto foto" "kurz kurz"; }
-  .projekte-raster .pr-insider { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 }
 @media (max-width: 700px) {
   .projekte-raster { grid-template-areas: "insider" "crunch" "garten" "oel" "doku" "comm" "fusion" "foto" "tiktok" "kurz"; }
-  .projekte-raster .pr-insider { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .pr-insider .ins-logo { width: 60px; height: 60px; }
-  .pr-insider .ins-profil { gap: 14px; }
-  .pr-insider .ins-bio { display: none; }
-  .pr-insider .pr-text { padding-right: 0; }
+  .pr-insider .ins-logo { width: 48px; height: 48px; }
+  .pr-insider .pr-text { display: flex; flex-direction: column; align-items: flex-start; }
+  .pr-insider .ins-rekord { flex-direction: row; align-items: center; gap: 12px; padding-right: 0; border-right: 0; margin: 10px 0 2px; }
+  .pr-insider .ins-rekord br { display: none; }
 }
 
 /* Startseite: Porträts am Desktop größer, Handy/Tablet unverändert (2026-12-08) */
