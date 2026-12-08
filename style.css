@@ -1160,7 +1160,7 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
 
 /* Salzburg Insider: Projekt ganz oben, so groß wie The Fusion Lab (2 Spalten) (2026-12-08) */
 .projekte-raster .pr-insider { grid-area: insider; }
-.projekte-raster { grid-template-areas: "insider insider crunch" "garten oel doku" "comm fusion fusion" "foto foto foto" "tiktok kurz kurz"; }
+.projekte-raster { grid-template-areas: "insider insider oel" "crunch garten doku" "comm fusion fusion" "foto foto foto" "tiktok kurz kurz"; }
 .pr-insider .ins-medien { display: flex; flex-direction: column; gap: 12px; color: inherit; text-decoration: none; }
 .pr-insider .ins-profil { display: flex; align-items: center; gap: 14px; }
 .pr-insider .ins-logo { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; box-shadow: -4px -2px 0 0 var(--akzent); }
@@ -1179,10 +1179,10 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
 .pr-insider .ins-rekord span { font-family: var(--schrift-klein); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); line-height: 1.45; }
 .pr-insider .pr-text h3 { margin-top: 6px; }
 @media (max-width: 1000px) and (min-width: 701px) {
-  .projekte-raster { grid-template-areas: "insider insider" "crunch garten" "oel doku" "comm tiktok" "fusion fusion" "foto foto" "kurz kurz"; }
+  .projekte-raster { grid-template-areas: "insider insider" "oel crunch" "garten doku" "comm tiktok" "fusion fusion" "foto foto" "kurz kurz"; }
 }
 @media (max-width: 700px) {
-  .projekte-raster { grid-template-areas: "insider" "crunch" "garten" "oel" "doku" "comm" "fusion" "foto" "tiktok" "kurz"; }
+  .projekte-raster { grid-template-areas: "insider" "oel" "crunch" "garten" "doku" "comm" "fusion" "foto" "tiktok" "kurz"; }
   .pr-insider .ins-logo { width: 48px; height: 48px; }
   .pr-insider .pr-text { display: flex; flex-direction: column; align-items: flex-start; }
   .pr-insider .ins-rekord { flex-direction: row; align-items: center; gap: 12px; padding-right: 0; border-right: 0; margin: 10px 0 2px; }
