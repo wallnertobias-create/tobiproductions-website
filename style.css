@@ -1135,3 +1135,9 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
   .projekte-raster .pr-zahl strong { font-size: 2.1rem; }
   .projekte-raster .pr-community h3 { font-size: 1.1rem; }
 }
+
+/* Cue Media: eine Kundenkarte statt drei (2026-12-08) */
+.kunden-raster .kunde-cue .kunde-stadion, .animiert .kunden-raster .kunde-cue .karte.kunde-stadion.a-hoch { min-height: 340px; }
+.kunden-raster .kunde-cue .kunde-ergebnis { margin-bottom: 6px; }
+@media (max-width: 900px) and (min-width: 561px) { .kunden-raster .kunde-cue { grid-column: span 2; } .kunden-raster .kunde-cue .kunde-stadion, .animiert .kunden-raster .kunde-cue .karte.kunde-stadion.a-hoch { min-height: 260px; } }
+@media (max-width: 700px) { .kunden-raster .kunde-cue .kunde-stadion, .animiert .kunden-raster .kunde-cue .karte.kunde-stadion.a-hoch { min-height: 280px; } }
