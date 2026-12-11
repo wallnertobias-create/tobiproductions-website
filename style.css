@@ -1279,4 +1279,14 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
 .menue a.menue-insta svg { display: block; }
 .menue-insta-text { display: none; }
 @media (max-width: 900px) { .menue a.menue-insta { display: flex; margin: 0; border-bottom: 0; } .menue-insta-text { display: inline; } }
-.insider-seite .si-logo { display: block; width: clamp(240px, 30vw, 380px); height: auto; margin: 0 auto 26px; }
+.hero.klein.si-kopf .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.insider-seite .si-logo { display: block; width: 100%; max-width: 420px; height: auto; justify-self: center; }
+.hero.klein.si-kopf .si-kopf-text { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.ref-kompakt .hero.klein.si-kopf h1 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.1; max-width: 17ch; }
+.ref-kompakt .hero.klein.si-kopf p { margin-top: 12px; max-width: 44ch; }
+.insider-seite .si-kopf .si-insta { margin-top: 18px; }
+@media (max-width: 700px) {
+  .hero.klein.si-kopf .wrap { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .insider-seite .si-logo { max-width: 240px; }
+  .hero.klein.si-kopf .si-kopf-text { align-items: center; text-align: center; }
+}
