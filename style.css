@@ -1237,21 +1237,12 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
 .si-mail .knopf { text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
 .ref-kompakt .si-top-abschnitt { padding: 28px 0 0; }
 .si-top-abschnitt .si-top { margin-top: 0; }
-.ref-kompakt .si-vorschlag-abschnitt { padding-top: 14px; }
-.ref-kompakt .si-vorschlag-abschnitt .banner { margin: 0; }
-.ref-kompakt .banner.si-vorschlag { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; text-align: left; padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 52px); }
-.ref-kompakt .si-vorschlag h2 { margin: 0 0 8px; max-width: 18ch; }
-.ref-kompakt .si-vorschlag p { margin: 0; max-width: 50ch; }
-.si-vorschlag-knopf { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.si-vorschlag-knopf span { font-size: 0.85rem; color: rgba(255,255,255,.75); }
 @media (max-width: 900px) {
   .si-zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .si-zahlen .si-live { grid-row: auto; }
   .si-zahlen .si-live, .animiert .si-zahlen .karte.si-live.a-hoch { min-height: 240px; }
   .si-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .si-kachel { grid-column: span 1; }
-  .ref-kompakt .banner.si-vorschlag { flex-direction: column; align-items: flex-start; }
-  .si-vorschlag-knopf { align-items: flex-start; }
 }
 @media (max-width: 560px) {
   .si-koop { grid-template-columns: minmax(0, 1fr); }
