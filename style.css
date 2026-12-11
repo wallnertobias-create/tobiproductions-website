@@ -1200,3 +1200,54 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
   .intro:has(.duo-fotos) { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 60px); }
   .duo-fotos { max-width: none; gap: 14px; }
 }
+
+/* Seite Salzburg Insider: Live-Zähler, Zahlen, Top-Videos, Kooperationen (2026-12-11) */
+.insider-seite .si-insta { margin-top: 22px; }
+.si-zahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 14px; }
+.si-zahlen .si-live { grid-column: span 2; grid-row: span 2; min-width: 0; }
+.si-zahlen .si-live, .animiert .si-zahlen .karte.si-live.a-hoch { min-height: 0; justify-content: flex-end; }
+.si-live strong { font-size: clamp(3rem, 7vw, 5.6rem); font-weight: 600; font-variant-numeric: tabular-nums; }
+.si-live h3 { margin-top: 6px; }
+.si-live p { color: rgba(255,255,255,.72); margin: 0; }
+.si-live-etikett { align-self: flex-start; margin-bottom: auto; display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.si-live-etikett i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: si-puls 1.6s ease-in-out infinite; }
+@keyframes si-puls { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.si-kachel { justify-content: flex-end; min-width: 0; padding: 22px 22px 24px; }
+.si-kachel strong { font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 400; line-height: 1; letter-spacing: -0.03em; color: var(--akzent); }
+.si-kachel span { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); line-height: 1.45; }
+.si-top { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.si-video { position: relative; display: block; overflow: hidden; color: #fff; text-decoration: none; }
+.si-video img { display: block; width: 100%; max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; transition: transform .4s ease; }
+.si-video:hover img { transform: scale(1.03); }
+.si-video span { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 16px 14px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.72)); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.si-video span b { display: block; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; text-transform: none; }
+.si-koop { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.si-koop .karte { min-width: 0; }
+.si-koop .projekt-tag { margin-top: 0; }
+.si-warum, .animiert .karte.si-warum.a-hoch, .animiert .karte.si-warum.da { background: var(--rot-flaeche); background-size: auto; border: 0; color: #fff; }
+.si-warum h3 { color: #fff; }
+.si-warum ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.si-warum li { font-size: 0.9rem; font-weight: 300; line-height: 1.5; color: rgba(255,255,255,.82); padding-left: 14px; border-left: 2px solid rgba(255,255,255,.4); }
+.si-warum li b { font-weight: 600; color: #fff; }
+.si-mail { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 22px; }
+.si-mail p { margin: 0; color: var(--text-2); font-size: 1rem; }
+.si-mail .knopf { text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
+.si-banner-mail { margin: 16px auto 0 !important; font-size: 0.9rem; }
+@media (max-width: 900px) {
+  .si-zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .si-zahlen .si-live { grid-row: auto; }
+  .si-zahlen .si-live, .animiert .si-zahlen .karte.si-live.a-hoch { min-height: 240px; }
+  .si-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .si-koop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .si-koop .si-warum { grid-column: span 2; }
+}
+@media (max-width: 560px) {
+  .si-koop { grid-template-columns: minmax(0, 1fr); }
+  .si-koop .si-warum { grid-column: auto; }
+  .si-kachel { padding: 16px 16px 18px; }
+  .si-kachel span { font-size: 0.64rem; }
+  .si-video span b { font-size: 1.2rem; }
+}
+/* Referenzen: Link zur Seite Salzburg Insider */
+.pr-insider .si-mehr { grid-column: 2; justify-self: start; margin-top: 4px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--akzent); text-decoration: none; }
+.pr-insider .si-mehr:hover { text-decoration: underline; }
