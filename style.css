@@ -1212,8 +1212,8 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
 .si-live-etikett { align-self: flex-start; margin-bottom: auto; display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; background: rgba(255,255,255,.14); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .si-live-etikett i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: si-puls 1.6s ease-in-out infinite; }
 @keyframes si-puls { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
-.si-kachel { justify-content: flex-end; min-width: 0; padding: 22px 22px 24px; }
-.si-kachel strong { font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 400; line-height: 1; letter-spacing: -0.03em; color: var(--akzent); }
+.si-kachel { grid-column: span 2; justify-content: flex-end; min-width: 0; padding: 22px 24px 24px; }
+.si-kachel strong { font-size: clamp(2.2rem, 3.8vw, 3rem); font-weight: 400; line-height: 1; letter-spacing: -0.03em; color: var(--akzent); }
 .si-kachel span { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); line-height: 1.45; }
 .si-top { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 .si-video { position: relative; display: block; overflow: hidden; color: #fff; text-decoration: none; }
@@ -1221,29 +1221,39 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
 .si-video:hover img { transform: scale(1.03); }
 .si-video span { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 16px 14px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.72)); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .si-video span b { display: block; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; text-transform: none; }
-.si-koop { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.si-koop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 .si-koop .karte { min-width: 0; }
 .si-koop .projekt-tag { margin-top: 0; }
-.si-warum, .animiert .karte.si-warum.a-hoch, .animiert .karte.si-warum.da { background: var(--rot-flaeche); background-size: auto; border: 0; color: #fff; }
-.si-warum h3 { color: #fff; }
-.si-warum ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.si-warum li { font-size: 0.9rem; font-weight: 300; line-height: 1.5; color: rgba(255,255,255,.82); padding-left: 14px; border-left: 2px solid rgba(255,255,255,.4); }
-.si-warum li b { font-weight: 600; color: #fff; }
+.si-warum { background: var(--rot-flaeche); color: #fff; border-radius: var(--radius); padding: clamp(28px, 4vw, 44px); }
+.si-warum h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 26px; }
+.si-warum ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.si-warum li { padding: 4px 26px 4px 0; display: flex; flex-direction: column; gap: 6px; }
+.si-warum li + li { padding-left: 26px; border-left: 1px solid rgba(255,255,255,.22); }
+.si-warum li span { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.12em; color: rgba(255,255,255,.6); }
+.si-warum li b { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
+.si-warum li p { margin: 0; color: rgba(255,255,255,.8); font-weight: 300; font-size: 0.95rem; line-height: 1.5; }
 .si-mail { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 22px; }
 .si-mail p { margin: 0; color: var(--text-2); font-size: 1rem; }
 .si-mail .knopf { text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
-.si-banner-mail { margin: 16px auto 0 !important; font-size: 0.9rem; }
+.ref-kompakt .si-vorschlag-abschnitt { padding-top: 28px; }
+.ref-kompakt .banner.si-vorschlag { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; text-align: left; padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 52px); }
+.ref-kompakt .si-vorschlag h2 { margin: 0 0 8px; max-width: 18ch; }
+.ref-kompakt .si-vorschlag p { margin: 0; max-width: 50ch; }
+.si-vorschlag-knopf { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.si-vorschlag-knopf span { font-size: 0.85rem; color: rgba(255,255,255,.75); }
 @media (max-width: 900px) {
   .si-zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .si-zahlen .si-live { grid-row: auto; }
   .si-zahlen .si-live, .animiert .si-zahlen .karte.si-live.a-hoch { min-height: 240px; }
   .si-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .si-koop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .si-koop .si-warum { grid-column: span 2; }
+  .si-kachel { grid-column: span 1; }
+  .ref-kompakt .banner.si-vorschlag { flex-direction: column; align-items: flex-start; }
+  .si-vorschlag-knopf { align-items: flex-start; }
 }
 @media (max-width: 560px) {
   .si-koop { grid-template-columns: minmax(0, 1fr); }
-  .si-koop .si-warum { grid-column: auto; }
+  .si-warum ol { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .si-warum li, .si-warum li + li { padding: 0 0 0 14px; border-left: 2px solid rgba(255,255,255,.35); }
   .si-kachel { padding: 16px 16px 18px; }
   .si-kachel span { font-size: 0.64rem; }
   .si-video span b { font-size: 1.2rem; }
