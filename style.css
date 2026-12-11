@@ -1233,7 +1233,8 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
 .si-angebot p { font-size: 1rem; line-height: 1.6; max-width: 46ch; }
 .si-angebot-link { margin-top: auto; padding-top: 10px; align-self: flex-start; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--akzent); text-decoration: none; border-bottom: 2px solid var(--akzent); padding-bottom: 3px; }
 .si-angebot-link:hover { color: var(--akzent-dunkel); border-color: var(--akzent-dunkel); }
-.si-warum { background: var(--rot-flaeche); color: #fff; border-radius: var(--radius); padding: clamp(28px, 4vw, 44px); }
+.si-warum { min-height: 460px; display: flex; flex-direction: column; justify-content: flex-end; background: linear-gradient(180deg, rgba(20, 4, 6, 0) 0%, rgba(20, 4, 6, .1) 30%, rgba(42, 7, 10, .78) 62%, rgba(42, 7, 10, .94) 100%), url("bilder/insider/salzburg-drohne.webp") center 30% / cover no-repeat, var(--wein); color: #fff; border-radius: var(--radius); padding: clamp(28px, 4vw, 48px); }
+.si-warum li b, .si-warum h3 { text-shadow: 0 1px 12px rgba(0,0,0,.35); }
 .si-warum h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 26px; }
 .si-warum ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
 .si-warum li { padding: 4px 26px 4px 0; display: flex; flex-direction: column; gap: 6px; }
@@ -1265,18 +1266,10 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
 .pr-insider .si-mehr { grid-column: 2; justify-self: start; margin-top: 4px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--akzent); text-decoration: none; }
 .pr-insider .si-mehr:hover { text-decoration: underline; }
 
-/* Insider-Seite: Einleitung mit Drohnenbild, Menüpunkt hinter Kontakt (2026-12-11) */
+/* Insider-Seite: Menüpunkt hinter Kontakt, Drohnenbild hinter „Warum Salzburg Insider?“ (2026-12-11) */
 .menue a { white-space: nowrap; }
 .menue a.menue-insider { margin-left: 10px; }
 @media (max-width: 1120px) and (min-width: 901px) { .menue a { padding: 8px 9px; letter-spacing: 0.05em; } .menue a.knopf-menue { padding: 10px 16px; margin-left: 6px; } .menue a.menue-insider { margin-left: 4px; } }
 @media (max-width: 900px) { .menue a.menue-insider { margin-left: 0; text-align: center; border-bottom: 0; } }
-.hero.klein.si-hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-.hero.klein.si-hero .si-hero-text { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
-.hero.klein.si-hero .etikett { justify-content: flex-start; }
-.ref-kompakt .hero.klein.si-hero h1 { font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.08; max-width: 14ch; }
-.ref-kompakt .hero.klein.si-hero p { margin-top: 14px; font-size: 1.05rem; max-width: 40ch; }
-.si-hero-bild { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: center 35%; justify-self: end; }
-@media (max-width: 760px) {
-  .hero.klein.si-hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .si-hero-bild { aspect-ratio: 16 / 11; max-height: none; object-position: center 45%; }
-}
+
+@media (max-width: 560px) { .si-warum { min-height: 0; padding-top: 220px; background: linear-gradient(180deg, rgba(20, 4, 6, 0) 0%, rgba(42, 7, 10, .85) 32%, rgba(42, 7, 10, .95) 100%), url("bilder/insider/salzburg-drohne.webp") center top / 180% auto no-repeat, var(--wein-tief); } }
