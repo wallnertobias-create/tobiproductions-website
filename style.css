@@ -1147,7 +1147,6 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
 .cue-kopf p { margin: 0; max-width: 520px; color: var(--text-2); font-size: 0.95rem; line-height: 1.55; border-left: 2px solid var(--akzent); padding-left: 18px; }
 .cue-raster .kunde-stadion, .animiert .cue-raster .karte.kunde-stadion.a-hoch { min-height: 340px; }
 @media (max-width: 900px) and (min-width: 561px) {
-  .cue-raster .kunde-flip:last-child { grid-column: span 2; }
   .cue-raster .kunde-stadion, .animiert .cue-raster .karte.kunde-stadion.a-hoch { min-height: 260px; }
 }
 @media (max-width: 700px) {
@@ -1289,4 +1288,13 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
   .hero.klein.si-kopf .wrap { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .insider-seite .si-logo { max-width: 240px; }
   .hero.klein.si-kopf .si-kopf-text { align-items: center; text-align: center; }
+}
+
+/* Ultimate Run: Textkarte ohne Foto bei den eigenen Kunden, Otto im Cue-Media-Kasten (2026-12-14) */
+.kunden-raster .kunde-text { position: relative; overflow: hidden; isolation: isolate; }
+.kunden-raster .kunde-text .einheit { color: rgba(255,255,255,.75); margin-bottom: 0; }
+@media (min-width: 901px) {
+  .kunden-eigene .kunde-text, .animiert .kunden-eigene .karte.kunde-text.a-hoch { min-height: 270px; }
+  .cue-raster .kunde-flip:last-child { grid-column: 1 / -1; }
+  .cue-raster .kunde-stadion, .animiert .cue-raster .karte.kunde-stadion.a-hoch { min-height: 260px; }
 }
