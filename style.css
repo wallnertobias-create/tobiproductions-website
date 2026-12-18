@@ -1324,3 +1324,7 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
 @media (max-width: 1000px) { .si-was { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .si-kopf-knoepfe { justify-content: center; } }
 @media (max-width: 560px) { .si-was { grid-template-columns: minmax(0, 1fr); } }
+.si-anfang { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px 40px; align-items: center; margin-top: 34px; }
+.si-anfang .leitzeile { margin: 0; }
+.si-anfang p:not(.leitzeile) { margin: 0; color: var(--text-2); font-weight: 300; line-height: 1.6; }
+@media (max-width: 700px) { .si-anfang { grid-template-columns: minmax(0, 1fr); } }
