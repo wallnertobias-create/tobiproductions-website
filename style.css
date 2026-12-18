@@ -1328,3 +1328,12 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
 .si-anfang .leitzeile { margin: 0; }
 .si-anfang p:not(.leitzeile) { margin: 0; color: var(--text-2); font-weight: 300; line-height: 1.6; }
 @media (max-width: 700px) { .si-anfang { grid-template-columns: minmax(0, 1fr); } }
+
+/* Insider-Seite: große Kooperations-Anfrage unten, Ziel des Knopfs oben (2026-12-18) */
+.si-anfrage { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 22px 40px; margin-top: 22px; padding: clamp(30px, 4.5vw, 56px); background: var(--akzent); color: #fff; border-radius: var(--radius); scroll-margin-top: 110px; }
+.si-anfrage-text { flex: 1 1 380px; min-width: 0; }
+.si-anfrage h3 { margin: 0 0 10px; font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; color: #fff; }
+.si-anfrage p { margin: 0; max-width: 46ch; font-weight: 300; font-size: 1.05rem; line-height: 1.55; color: rgba(255,255,255,.88); }
+.si-anfrage .knopf { background: #fff; color: var(--akzent); text-transform: none; letter-spacing: 0; font-size: 1.05rem; padding: 8px 28px 8px 8px; overflow-wrap: anywhere; max-width: 100%; }
+.si-anfrage .knopf::before { width: 46px; height: 46px; background: var(--akzent); color: #fff; }
+.si-anfrage .knopf:hover { background: #f2f2f0; }
