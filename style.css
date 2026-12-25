@@ -1337,3 +1337,25 @@ html.pg-dunkel .kopf .standorte { color: #9a9a9a; }
 .si-anfrage .knopf { background: #fff; color: var(--akzent); text-transform: none; letter-spacing: 0; font-size: 1.05rem; padding: 8px 28px 8px 8px; overflow-wrap: anywhere; max-width: 100%; }
 .si-anfrage .knopf::before { width: 46px; height: 46px; background: var(--akzent); color: #fff; }
 .si-anfrage .knopf:hover { background: #f2f2f0; }
+
+/* City Insider (früher Seite Salzburg Insider): zwei Logos im Kopf, Abschnitt München (2026-12-25) */
+.insider-seite .si-logos { display: flex; flex-direction: column; align-items: center; gap: 24px; min-width: 0; }
+.insider-seite .si-logos .si-logo { max-width: 350px; }
+.si-logo-neu { position: relative; display: block; text-decoration: none; }
+.si-logo-neu img { display: block; width: 150px; height: auto; transition: transform .3s ease; }
+.si-logo-neu:hover img { transform: scale(1.04); }
+.si-logo-neu .projekt-tag { position: absolute; right: calc(100% + 14px); top: 50%; transform: translateY(-50%); margin: 0; background: var(--akzent); color: #fff; }
+.ref-kompakt .hero.klein.si-kopf .si-lead { margin-top: 10px; max-width: 34ch; font-size: clamp(1.15rem, 1.9vw, 1.45rem); line-height: 1.3; color: var(--text); }
+.ref-kompakt .si-top-titel { margin: 0 0 12px; max-width: none; font-family: var(--schrift-klein); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; line-height: 1.4; text-transform: uppercase; color: var(--text-2); }
+#muenchen { scroll-margin-top: 60px; }
+.si-muc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: clamp(28px, 4vw, 52px); align-items: center; padding: clamp(18px, 2.2vw, 28px); padding-left: clamp(24px, 3.4vw, 44px); background: #fff; border: 1px solid var(--akzent-linie); border-top: 5px solid var(--akzent); border-radius: var(--radius); box-shadow: 0 16px 40px rgba(107, 12, 19, .1); }
+.si-muc-text { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+.si-muc-logo { display: block; width: 100%; max-width: 230px; height: auto; margin-bottom: 6px; }
+.si-muc-text p { margin: 0; font-weight: 300; font-size: 1rem; line-height: 1.6; color: var(--text-2); }
+.si-muc-text .si-muc-start { font-weight: 500; color: var(--text); }
+.si-muc-text .si-angebot-link { margin-top: 4px; }
+.si-muc-bilder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; min-width: 0; }
+.si-muc-bilder img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+@media (max-width: 900px) { .si-muc { grid-template-columns: minmax(0, 1fr); padding: 24px; } }
+@media (max-width: 700px) { .insider-seite .si-logos { gap: 18px; } .insider-seite .si-logos .si-logo { max-width: 240px; } .si-logo-neu img { width: 120px; } }
+@media (max-width: 560px) { .si-muc { padding: 22px 18px 18px; } .si-muc-bilder { gap: 6px; } }
